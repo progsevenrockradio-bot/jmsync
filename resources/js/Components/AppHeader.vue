@@ -29,18 +29,19 @@ function isActive(href) {
 </script>
 
 <template>
-    <div :class="['header_mid', { scrolled }]" style="position:relative;">
+    <div :class="['header_mid', 'jmsync-header', { scrolled }]" style="position:relative;">
         <div class="header_mid_outer">
-            <div class="header_mid_inner" style="display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:80px;">
+            <div class="header_mid_inner jmsync-header-inner">
 
                 <!-- Logo -->
                 <div class="logo_wrap">
-                    <Link href="/" class="site-logo">
+                    <Link href="/" class="site-logo" :aria-label="site?.name || 'JMSync'">
                         <template v-if="site?.logo">
                             <img :src="site.logo" :alt="site.name" style="height:40px;width:auto;" />
                         </template>
                         <template v-else>
-                            <span style="font-size:1.5rem;font-weight:900;letter-spacing:0.05em;text-transform:uppercase;color:#fff;">
+                            <span v-if="!site?.name || site.name.toLowerCase() === 'jmsync'" class="jmsync-wordmark"><span aria-hidden="true">JM</span><span class="jmsync-wordmark-outline" aria-hidden="true">SYNC</span></span>
+                            <span v-else class="jmsync-wordmark">
                                 {{ site?.name || 'JMSync' }}
                             </span>
                         </template>
@@ -48,9 +49,9 @@ function isActive(href) {
                 </div>
 
                 <!-- Desktop Navigation -->
-                <div class="mid_nav_wrap" style="display:flex;align-items:center;gap:8px;">
+                <div class="mid_nav_wrap">
                     <nav>
-                        <ul class="mid_nav navigation" style="display:flex;list-style:none;gap:36px;margin:0;padding:0;">
+                        <ul class="mid_nav navigation">
                             <li
                                 v-for="item in nav?.primary"
                                 :key="item.label"
@@ -61,6 +62,7 @@ function isActive(href) {
                                     :href="item.href"
                                     :target="item.open_new_tab ? '_blank' : '_self'"
                                     :class="item.css_class"
+                                    :aria-current="isActive(item.href) ? 'page' : undefined"
                                 >
                                     <span class="nav_item_wrap">{{ item.label }}</span>
                                 </a>
@@ -128,8 +130,44 @@ function isActive(href) {
 </template>
 
 <style scoped>
+.jmsync-header { display: block; position: relative; padding: 0; }
+.jmsync-header .header_mid_outer { width: 100%; }
+.jmsync-header .jmsync-header-inner {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+    align-items: center;
+    gap: clamp(24px, 3vw, 48px);
+    padding: 0 clamp(20px, 4vw, 56px);
+    height: 80px;
+}
+.jmsync-header .jmsync-header-inner::before, .jmsync-header .jmsync-header-inner::after { display: none; }
+.jmsync-header .logo_wrap { position: static; float: none; width: auto; margin: 0; height: auto; justify-self: start; }
+.jmsync-header .site-logo { display: inline-flex; align-items: center; position: static; white-space: nowrap; }
+.jmsync-header .jmsync-wordmark {
+    display: inline-flex; align-items: baseline;
+    color: var(--jmsync-white, #fff);
+    font-family: var(--jmsync-font-main, 'Outfit', sans-serif);
+    font-size: clamp(1.55rem, 2.4vw, 2rem);
+    font-weight: 800; line-height: 1; letter-spacing: -0.035em;
+    text-transform: uppercase;
+}
+.jmsync-wordmark-outline { color: var(--jmsync-accent, #4dd8e3); }
+@supports (-webkit-text-stroke: 1px #4dd8e3) {
+    .jmsync-wordmark-outline { color: transparent; -webkit-text-stroke: 1px var(--jmsync-accent, #4dd8e3); }
+}
+.jmsync-header .mid_nav_wrap { display: flex; align-items: center; float: none; margin: 0; height: auto; justify-self: center; }
+.jmsync-header .mid_nav { display: flex; gap: clamp(20px, 2.8vw, 36px); margin: 0; padding: 0; list-style: none; }
+.jmsync-header .mid_nav > li > a { color: var(--jmsync-gray, #b8bec8); opacity: 1; }
+.jmsync-header .mid_nav > li.current-menu-item > a,
+.jmsync-header .mid_nav > li > a:hover,
+.jmsync-header .mid_nav > li > a:focus-visible { color: var(--jmsync-accent, #4dd8e3); }
+@media (max-width: 960px) {
+    .jmsync-header .jmsync-header-inner { grid-template-columns: 1fr auto; gap: 12px; height: 64px; }
+    .jmsync-header { height: 64px; }
+    #mobile-nav { position: absolute; top: 100%; left: 0; right: 0; z-index: 1100; }
+}
 /* Desktop nav hidden on mobile */
-@media (max-width: 768px) {
+@media (max-width: 960px) {
     .mid_nav_wrap {
         display: none !important;
     }

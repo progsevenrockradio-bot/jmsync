@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Page;
 use App\Models\Post;
+use App\Services\HtmlSanitizer;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -78,7 +79,7 @@ class BlogController extends Controller
                 'id'             => $post->id,
                 'title'          => $post->title,
                 'excerpt'        => $post->excerpt,
-                'content'        => $post->content,
+                'content'        => HtmlSanitizer::sanitize($post->content),
                 'featured_image' => $post->featured_image ? asset('storage/' . $post->featured_image) : null,
                 'category'       => $post->category?->name,
                 'category_slug'  => $post->category?->slug,

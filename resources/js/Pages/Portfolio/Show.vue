@@ -30,9 +30,9 @@ const props = defineProps({
                         style="width: 100%; height: 100%; object-fit: cover;"
                     />
                 </div>
-                <div style="font-size: 1rem; color: rgba(255,255,255,0.7); line-height: 1.8;">
+                <div class="project-description">
                     <h2 style="font-size: 1.5rem; font-weight: 700; color: #fff; margin-bottom: 20px;">Detalle del Proyecto</h2>
-                    <p>{{ project.description }}</p>
+                    <div class="rich-html-content" v-html="project.description"></div>
                 </div>
             </div>
 
@@ -104,19 +104,54 @@ const props = defineProps({
 .project-detail-section {
     padding: 80px 40px;
     max-width: 1200px;
+    width: 100%;
+    box-sizing: border-box;
     margin: 0 auto;
 }
 
 .project-detail-grid {
     display: grid;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     gap: 60px;
     margin-bottom: 80px;
 }
 
+.project-description {
+    font-size: 1rem;
+    color: #cbd5e1;
+    line-height: 1.8;
+}
+
+.rich-html-content :deep(p) {
+    margin: 0 0 1rem;
+}
+
+.rich-html-content :deep(h2),
+.rich-html-content :deep(h3),
+.rich-html-content :deep(h4) {
+    color: #fff;
+    font-weight: 700;
+    margin: 1.5rem 0 0.75rem;
+}
+
+.rich-html-content :deep(ul),
+.rich-html-content :deep(ol) {
+    margin: 0 0 1rem;
+    padding-left: 1.5rem;
+}
+
+.rich-html-content :deep(li) {
+    margin-bottom: 0.4rem;
+}
+
+.rich-html-content :deep(a) {
+    color: #4dd8e3;
+    text-decoration: underline;
+}
+
 .related-projects-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
 }
 

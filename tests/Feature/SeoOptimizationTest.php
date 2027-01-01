@@ -208,4 +208,27 @@ class SeoOptimizationTest extends TestCase
         $this->assertStringNotContainsString('proyecto-borrador', $xml);
         $this->assertStringNotContainsString('articulo-borrador', $xml);
     }
+
+    public function test_project_and_post_detail_sanitize_html_and_strip_scripts(): void
+    {
+        Project::create([
+            'title'       => 'Proyecto HTML',
+            'slug'        => 'proyecto-html',
+            'excerpt'     => 'Resumen',
+            'description' => '<p>Texto <strong>seguro</strong></p><script>alert(1)</script><p><a href="javascript:alert(2)" onclick="evil()">Enlace</a></p>',
+            'published'   => true,
+        ]);
+
+        $this->get('/portfolio/proyecto-html')
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->component('Portfolio/Show')
+                ->where('project.description', fn (string $desc) =>
+                    str_contains($desc, '<strong>seguro</strong>')
+                    && ! str_contains($desc, '<script>')
+                    && ! str_contains($desc, 'javascript:')
+                    && ! str_contains($desc, 'onclick')
+                )
+            );
+    }
 }

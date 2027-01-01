@@ -30,10 +30,10 @@ const filteredProjects = computed(() => {
         </div>
     </div>
 
-    <section class="portfolio-list-section" style="padding: 80px 24px; max-width: 1200px; margin: 0 auto;">
-        
+    <section class="portfolio-list-section">
+
         <!-- Filter bar -->
-        <div class="portfolio-filters" style="display: flex; gap: 16px; justify-content: center; margin-bottom: 48px; flex-wrap: wrap;">
+        <div class="portfolio-filters">
             <button
                 @click="activeCategory = 'all'"
                 :style="activeCategory === 'all' ? 'background: #4dd8e3; color: #0d0e12; border-color: #4dd8e3;' : 'background: transparent; color: #fff; border-color: rgba(255,255,255,0.15);'"
@@ -53,7 +53,7 @@ const filteredProjects = computed(() => {
         </div>
 
         <!-- Project Grid -->
-        <div class="portfolio-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 30px;">
+        <div class="portfolio-grid">
             <div
                 v-for="project in filteredProjects"
                 :key="project.id"
@@ -88,3 +88,37 @@ const filteredProjects = computed(() => {
 
     </section>
 </template>
+
+<style scoped>
+.portfolio-list-section {
+    padding: 80px 40px;
+    max-width: 1200px;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 auto;
+}
+
+.portfolio-filters {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+}
+
+@media (max-width: 768px) {
+    .portfolio-list-section {
+        padding: 48px 20px;
+    }
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+}
+</style>

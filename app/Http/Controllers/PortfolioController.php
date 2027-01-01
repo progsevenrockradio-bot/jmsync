@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Page;
 use App\Models\Project;
+use App\Services\HtmlSanitizer;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -73,7 +74,7 @@ class PortfolioController extends Controller
                 'id'             => $project->id,
                 'title'          => $project->title,
                 'excerpt'        => $project->excerpt,
-                'description'    => $project->description,
+                'description'    => HtmlSanitizer::sanitize($project->description),
                 'featured_image' => $project->featured_image ? asset('storage/' . $project->featured_image) : null,
                 'gallery'        => collect($project->gallery ?? [])->map(fn($img) => asset('storage/' . $img))->toArray(),
                 'category'       => $project->category?->name,
