@@ -42,11 +42,10 @@ const props = defineProps({
 
             <!-- Content -->
             <div
-                class="post-content"
-                style="font-size: 1.05rem; color: rgba(255,255,255,0.75); line-height: 1.8; margin-bottom: 60px;"
-            >
-                {{ post.content }}
-            </div>
+                class="post-content rich-html-content"
+                style="font-size: 1.05rem; color: #cbd5e1; line-height: 1.8; margin-bottom: 60px;"
+                v-html="post.content"
+            ></div>
 
             <!-- Tags -->
             <div v-if="post.tags?.length" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 60px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 30px;">
@@ -92,7 +91,24 @@ const props = defineProps({
 .blog-detail-section {
     padding: 80px 40px;
     max-width: 900px;
+    width: 100%;
+    box-sizing: border-box;
     margin: 0 auto;
+}
+
+.rich-html-content :deep(p) {
+    margin: 0 0 1.1rem;
+}
+
+.rich-html-content :deep(ul),
+.rich-html-content :deep(ol) {
+    margin: 0 0 1.1rem;
+    padding-left: 1.5rem;
+}
+
+.rich-html-content :deep(a) {
+    color: #4dd8e3;
+    text-decoration: underline;
 }
 
 .related-posts-grid {

@@ -61,9 +61,9 @@
         @endif
 
         @if($component === 'Blog/Show' && !empty($props['post']['content']))
-            <article>{{ $props['post']['content'] }}</article>
+            <article>{!! $props['post']['content'] !!}</article>
         @elseif($component === 'Portfolio/Show' && !empty($props['project']['description']))
-            <article>{{ $props['project']['description'] }}</article>
+            <article>{!! $props['project']['description'] !!}</article>
         @elseif($component === 'Page' && !empty($props['cmsPage']['body']))
             <article>{{ $props['cmsPage']['body'] }}</article>
         @endif
