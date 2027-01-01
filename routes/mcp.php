@@ -11,4 +11,4 @@ Route::get('/.well-known/oauth-authorization-server', [McpController::class, 'au
 Route::post('/oauth/register', [McpController::class, 'registerClient']);
 Route::get('/oauth/authorize', [McpController::class, 'authorize']);
 Route::post('/oauth/token', [McpController::class, 'token']);
-Route::match(['GET','POST'], '/mcp', [McpController::class, 'handle'])->withoutMiddleware([ValidateCsrfToken::class]);
+Route::match(['GET','POST'], '/mcp', [McpController::class, 'handle'])->withoutMiddleware(['web', ValidateCsrfToken::class]);
