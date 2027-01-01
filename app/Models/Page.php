@@ -201,6 +201,35 @@ class Page extends Model
             ],
         ];
 
+        $legacyPlaceholders = [
+            'home' => [
+                'hero_title'       => ['Trusted Design Partner'],
+                'meta_title'       => ['JMSync — Diseño Web, Desarrollo y Estrategia Digital'],
+                'meta_description' => ['Agencia creativa y desarrollo web a medida en Elche/Alicante. Diseño UX/UI, desarrollo Laravel y Vue, y estrategia digital para empresas.'],
+            ],
+            'servicios' => [
+                'hero_title'       => ['Nuestros Servicios'],
+                'meta_title'       => ['Servicios de Diseño y Desarrollo Web — JMSync'],
+                'meta_description' => ['Descubre nuestros servicios de estrategia digital, diseño UX/UI y desarrollo web a medida con Laravel, Inertia y Vue.'],
+            ],
+            'portfolio' => [
+                'title'            => ['Portfolio'],
+                'hero_title'       => ['Nuestro Portfolio'],
+                'meta_title'       => ['Portfolio de Proyectos Digitales — JMSync'],
+                'meta_description' => ['Explora los proyectos de diseño web, UX/UI y desarrollo a medida realizados por JMSync.'],
+            ],
+            'blog' => [
+                'hero_title'       => ['Noticias y Actualidad'],
+                'meta_title'       => ['Blog de Diseño y Desarrollo Web — JMSync'],
+                'meta_description' => ['Noticias, guías y actualidad sobre desarrollo web, Laravel, Vue, UX/UI y estrategia digital en JMSync.'],
+            ],
+            'contacto' => [
+                'hero_title'       => ['Contacto'],
+                'meta_title'       => ['Contacto — JMSync (Elche/Alicante)'],
+                'meta_description' => ['Contacta con JMSync en Elche/Alicante o escribe a contacto@jmsync.es para solicitar información sobre tu proyecto digital.'],
+            ],
+        ];
+
         foreach ($defaults as $data) {
             $page = static::firstOrCreate(
                 ['slug' => $data['slug']],
@@ -212,6 +241,48 @@ class Page extends Model
 
             if ($page->wasRecentlyCreated) {
                 $created++;
+                continue;
+            }
+
+            // Safely upgrade untouched template placeholders without overwriting custom edits
+            $dirty = false;
+            $slug = $data['slug'];
+            foreach (['title', 'hero_title', 'hero_subtitle', 'meta_title', 'meta_description'] as $field) {
+                if (! array_key_exists($field, $data)) {
+                    continue;
+                }
+                $current = $page->{$field};
+                $isEmpty = $current === null || trim((string) $current) === '';
+                $isLegacy = in_array($current, $legacyPlaceholders[$slug][$field] ?? [], true);
+
+                if ($isEmpty || $isLegacy) {
+                    $page->{$field} = $data[$field];
+                    $dirty = true;
+                }
+            }
+
+            if (! empty($data['content_blocks'])) {
+                $existingBlocks = is_array($page->content_blocks) ? $page->content_blocks : [];
+                $isLegacyHome = $slug === 'home'
+                    && ($existingBlocks['cta_primary_label'] ?? null) === 'RESERVA UNA CONSULTA GRATUITA';
+
+                if ($existingBlocks === [] || $isLegacyHome) {
+                    $page->content_blocks = $data['content_blocks'];
+                    $dirty = true;
+                } else {
+                    $merged = $existingBlocks;
+                    foreach ($data['content_blocks'] as $key => $val) {
+                        if (! array_key_exists($key, $merged)) {
+                            $merged[$key] = $val;
+                            $dirty = true;
+                        }
+                    }
+                    $page->content_blocks = $merged;
+                }
+            }
+
+            if ($dirty) {
+                $page->save();
             }
         }
 

@@ -55,7 +55,7 @@ class BlogController extends Controller
 
     public function show(Post $post): Response
     {
-        abort_unless($post->published, 404);
+        abort_unless($post->published && ($post->published_at === null || $post->published_at->lte(now())), 404);
 
         $post->load('category', 'author');
 

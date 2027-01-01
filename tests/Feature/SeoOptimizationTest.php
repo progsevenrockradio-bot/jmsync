@@ -140,4 +140,72 @@ class SeoOptimizationTest extends TestCase
         $this->assertStringContainsString('"@type":"BlogPosting"', $html);
         $this->assertStringContainsString('Guía SEO Laravel', $html);
     }
+
+    public function test_existing_pages_upgrade_legacy_placeholders_without_overwriting_custom_content(): void
+    {
+        Page::create([
+            'slug'             => 'home',
+            'title'            => 'Inicio',
+            'hero_title'       => 'Trusted Design Partner',
+            'meta_title'       => 'JMSync — Diseño Web, Desarrollo y Estrategia Digital',
+            'status'           => 'published',
+            'is_indexable'     => true,
+            'content_blocks'   => ['cta_primary_label' => 'RESERVA UNA CONSULTA GRATUITA'],
+        ]);
+
+        Page::create([
+            'slug'             => 'servicios',
+            'title'            => 'Servicios',
+            'hero_title'       => 'Título personalizado por José',
+            'meta_title'       => 'Meta personalizada',
+            'status'           => 'published',
+            'is_indexable'     => true,
+        ]);
+
+        Page::ensureDefaults();
+
+        $home = Page::where('slug', 'home')->firstOrFail();
+        $this->assertSame('Soluciones informáticas para tu negocio', $home->hero_title);
+        $this->assertSame('Solicitar presupuesto', $home->content_blocks['cta_primary_label']);
+
+        $servicios = Page::where('slug', 'servicios')->firstOrFail();
+        $this->assertSame('Título personalizado por José', $servicios->hero_title);
+        $this->assertSame('Meta personalizada', $servicios->meta_title);
+    }
+
+    public function test_draft_pages_projects_and_posts_remain_private(): void
+    {
+        Page::create([
+            'slug'         => 'pagina-borrador',
+            'title'        => 'Página Borrador',
+            'status'       => 'draft',
+            'is_indexable' => true,
+        ]);
+
+        Project::create([
+            'title'     => 'Proyecto Borrador',
+            'slug'      => 'proyecto-borrador',
+            'excerpt'   => 'No publicar',
+            'published' => false,
+        ]);
+
+        $author = User::factory()->create(['type' => 'human']);
+        Post::create([
+            'title'        => 'Artículo Borrador',
+            'slug'         => 'articulo-borrador',
+            'excerpt'      => 'No publicar',
+            'content'      => 'Contenido privado',
+            'user_id'      => $author->id,
+            'published'    => false,
+        ]);
+
+        $this->get('/pagina-borrador')->assertStatus(404);
+        $this->get('/portfolio/proyecto-borrador')->assertStatus(404);
+        $this->get('/blog/articulo-borrador')->assertStatus(404);
+
+        $xml = $this->get('/sitemap.xml')->assertOk()->getContent();
+        $this->assertStringNotContainsString('pagina-borrador', $xml);
+        $this->assertStringNotContainsString('proyecto-borrador', $xml);
+        $this->assertStringNotContainsString('articulo-borrador', $xml);
+    }
 }
