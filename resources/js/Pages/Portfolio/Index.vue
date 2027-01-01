@@ -5,6 +5,7 @@ import { Head, Link } from '@inertiajs/vue3';
 const props = defineProps({
     projects: Array,
     categories: Array,
+    pageContent: Object,
 });
 
 const activeCategory = ref('all');
@@ -18,11 +19,14 @@ const filteredProjects = computed(() => {
 </script>
 
 <template>
-    <Head title="Portfolio" />
+    <Head title="Proyectos" />
 
     <div class="cmsmasters_headline">
         <div class="cmsmasters_headline_inner">
-            <h1 class="cmsmasters_headline_title">Nuestro Portfolio</h1>
+            <h1 class="cmsmasters_headline_title">{{ pageContent?.hero_title || 'Proyectos y soluciones tecnológicas' }}</h1>
+            <p style="color:#cbd5e1;margin-top:16px;max-width:760px;line-height:1.7;">
+                {{ pageContent?.hero_subtitle || 'Una selección de proyectos que muestran cómo se aplican las tecnologías a necesidades concretas. Cada caso explica el objetivo, el trabajo realizado y el resultado comprobado.' }}
+            </p>
         </div>
     </div>
 

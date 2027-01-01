@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Page;
 use App\Models\Post;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -35,9 +36,20 @@ class BlogController extends Controller
                 'reading_time'   => $p->reading_time,
             ]);
 
+        $page = null;
+        try {
+            $page = Page::published()->where('slug', 'blog')->first();
+        } catch (\Throwable) {
+            // Table may not exist before migrations
+        }
+
         return Inertia::render('Blog/Index', [
-            'posts'      => $posts,
-            'categories' => $categories,
+            'posts'       => $posts,
+            'categories'  => $categories,
+            'pageContent' => [
+                'hero_title'    => $page?->hero_title ?: 'Consejos y soluciones tecnológicas',
+                'hero_subtitle' => $page?->hero_subtitle ?: 'Ideas prácticas para mantener tus equipos, cuidar tus datos y aprovechar mejor la tecnología, con explicaciones concretas y comprobables.',
+            ],
         ]);
     }
 

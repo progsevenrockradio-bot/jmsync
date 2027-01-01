@@ -4,6 +4,7 @@ import { Head, Link } from '@inertiajs/vue3';
 const props = defineProps({
     posts: Object,
     categories: Array,
+    pageContent: Object,
 });
 </script>
 
@@ -12,7 +13,10 @@ const props = defineProps({
 
     <div class="cmsmasters_headline">
         <div class="cmsmasters_headline_inner">
-            <h1 class="cmsmasters_headline_title">Noticias y Actualidad</h1>
+            <h1 class="cmsmasters_headline_title">{{ pageContent?.hero_title || 'Consejos y soluciones tecnológicas' }}</h1>
+            <p style="color:#cbd5e1;margin-top:16px;max-width:760px;line-height:1.7;">
+                {{ pageContent?.hero_subtitle || 'Ideas prácticas para mantener tus equipos, cuidar tus datos y aprovechar mejor la tecnología, con explicaciones concretas y comprobables.' }}
+            </p>
         </div>
     </div>
 

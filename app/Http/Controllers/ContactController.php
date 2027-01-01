@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Mail\ContactMessageReceived;
 use App\Models\ContactMessage;
+use App\Models\Page;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -15,7 +16,19 @@ class ContactController extends Controller
 {
     public function index(): Response
     {
-        return Inertia::render('Contact');
+        $page = null;
+        try {
+            $page = Page::published()->where('slug', 'contacto')->first();
+        } catch (\Throwable) {
+            // Table may not exist before migrations
+        }
+
+        return Inertia::render('Contact', [
+            'pageContent' => [
+                'hero_title'    => $page?->hero_title ?: 'Hablemos de tu proyecto',
+                'hero_subtitle' => $page?->hero_subtitle ?: 'Cuéntame qué necesitas resolver y cómo trabajas actualmente. Revisaré tu consulta para definir el alcance y proponerte una solución adecuada.',
+            ],
+        ]);
     }
 
     public function send(Request $request): RedirectResponse

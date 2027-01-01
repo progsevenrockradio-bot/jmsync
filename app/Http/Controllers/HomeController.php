@@ -56,14 +56,57 @@ class HomeController extends Controller
             'featuredProjects' => $featuredProjects,
             'latestPosts'      => $latestPosts,
             'homeContent'      => [
-                'hero_title'        => $homePage?->hero_title ?: 'Trusted Design Partner',
-                'hero_subtitle'     => $homePage?->hero_subtitle ?: 'Somos una agencia creativa que ofrece una amplia gama de servicios para ayudar a empresas y organizaciones con sus necesidades creativas y de marketing.',
-                'cta_primary_label' => $blocks['cta_primary_label'] ?? 'RESERVA UNA CONSULTA GRATUITA',
-                'about_heading'     => $blocks['about_heading'] ?? 'Experimenta el poder del marketing digital con JMSYNC',
-                'about_body'        => $blocks['about_body'] ?? 'Somos una agencia creativa que proporciona una amplia gama de servicios para ayudar a empresas y organizaciones con sus necesidades creativas y de marketing. Las agencias creativas a menudo emplean un equipo de expertos en varios campos creativos, como diseño, publicidad, redacción, desarrollo web, marketing en redes sociales y branding.',
-                'cta_bottom_title'  => $blocks['cta_bottom_title'] ?? '¿Listo para comenzar tu PROYECTO?',
-                'cta_bottom_desc'   => $blocks['cta_bottom_desc'] ?? 'Cuéntanos tu idea y la convertimos en realidad.',
-                'cta_bottom_label'  => $blocks['cta_bottom_label'] ?? 'CONTÁCTANOS',
+                'hero_title'          => $homePage?->hero_title ?: 'Soluciones informáticas para tu negocio',
+                'hero_subtitle'       => $homePage?->hero_subtitle ?: 'Soporte informático, desarrollo web e integración de sistemas para pymes y profesionales en Elche y Alicante. Te ayudo a mantener tus equipos y aplicaciones en funcionamiento y simplificar procesos.',
+                'cta_primary_label'   => $blocks['cta_primary_label'] ?? 'Solicitar presupuesto',
+                'cta_secondary_label' => $blocks['cta_secondary_label'] ?? 'Ver servicios',
+                'trust_block'         => $blocks['trust_block'] ?? 'Más de 25 años de trayectoria en tecnología, con experiencia en soporte, sistemas, redes, atención técnica a empresas y desarrollo de soluciones informáticas. Atención presencial en Elche y Alicante y remota según el proyecto.',
+                'about_heading'       => $blocks['about_heading'] ?? 'Sobre mí',
+                'about_body'          => $blocks['about_body'] ?? 'Soy José Manuel Font Acuña. Trabajo con pymes y profesionales para resolver necesidades informáticas y transformar tareas repetitivas en procesos más eficientes. Mi experiencia combina soporte al usuario, mantenimiento de equipos, redes, sistemas, gestión técnica y desarrollo web. Analizo cada necesidad, propongo una solución proporcionada y verifico su funcionamiento.',
+                'show_accreditation'  => filter_var($blocks['show_accreditation'] ?? false, FILTER_VALIDATE_BOOLEAN),
+                'accreditation_text'  => $blocks['accreditation_text'] ?? 'Acreditación parcial de nueve estándares de competencia de Informática y Comunicaciones. No equivale a un título completo de FP.',
+                'services_cards'      => [
+                    [
+                        'num'   => '01',
+                        'title' => $blocks['service_1_title'] ?? 'Soporte informático y sistemas',
+                        'desc'  => $blocks['service_1_desc'] ?? 'Mantenimiento de equipos, resolución de incidencias y configuración de redes.',
+                    ],
+                    [
+                        'num'   => '02',
+                        'title' => $blocks['service_2_title'] ?? 'Desarrollo web y comercio electrónico',
+                        'desc'  => $blocks['service_2_desc'] ?? 'Creación y mantenimiento de sitios web y tiendas WooCommerce.',
+                    ],
+                    [
+                        'num'   => '03',
+                        'title' => $blocks['service_3_title'] ?? 'Integración y automatización',
+                        'desc'  => $blocks['service_3_desc'] ?? 'Conexión de aplicaciones, automatización de tareas y mejora de procesos digitales.',
+                    ],
+                ],
+                'process_steps'       => [
+                    [
+                        'num'   => '1',
+                        'title' => $blocks['process_1_title'] ?? 'Diagnóstico',
+                        'desc'  => $blocks['process_1_desc'] ?? 'Comprender la necesidad, el entorno y los objetivos.',
+                    ],
+                    [
+                        'num'   => '2',
+                        'title' => $blocks['process_2_title'] ?? 'Propuesta',
+                        'desc'  => $blocks['process_2_desc'] ?? 'Definir alcance, prioridades y presupuesto.',
+                    ],
+                    [
+                        'num'   => '3',
+                        'title' => $blocks['process_3_title'] ?? 'Implementación',
+                        'desc'  => $blocks['process_3_desc'] ?? 'Realizar la intervención acordada y comprobar el funcionamiento.',
+                    ],
+                    [
+                        'num'   => '4',
+                        'title' => $blocks['process_4_title'] ?? 'Seguimiento',
+                        'desc'  => $blocks['process_4_desc'] ?? 'Documentar los cambios y acordar mantenimiento si corresponde.',
+                    ],
+                ],
+                'cta_bottom_title'    => $blocks['cta_bottom_title'] ?? '¿Listo para mejorar tus procesos y sistemas?',
+                'cta_bottom_desc'     => $blocks['cta_bottom_desc'] ?? 'Cuéntame qué necesitas y definiremos una solución proporcionada y verificable.',
+                'cta_bottom_label'    => $blocks['cta_bottom_label'] ?? 'Solicitar presupuesto',
             ],
         ]);
     }

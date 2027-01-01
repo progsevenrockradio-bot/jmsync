@@ -52,7 +52,7 @@ return [
     'social' => [
         'facebook'  => '',
         'twitter'   => '',
-        'linkedin'  => '',
+        'linkedin'  => 'https://www.linkedin.com/services/page/b689023327869a3609/',
         'instagram' => '',
         'youtube'   => '',
         'github'    => '',
@@ -67,14 +67,14 @@ return [
     'nav_primary' => [
         ['label' => 'Inicio',     'route' => 'home',            'children' => []],
         ['label' => 'Servicios',  'route' => 'services',        'children' => []],
-        ['label' => 'Portfolio',  'route' => 'portfolio.index', 'children' => []],
+        ['label' => 'Proyectos',  'route' => 'portfolio.index', 'children' => []],
         ['label' => 'Blog',       'route' => 'blog.index',      'children' => []],
         ['label' => 'Contacto',   'route' => 'contact',         'children' => []],
     ],
 
     'nav_footer' => [
         ['label' => 'Servicios',  'route' => 'services'],
-        ['label' => 'Portfolio',  'route' => 'portfolio.index'],
+        ['label' => 'Proyectos',  'route' => 'portfolio.index'],
         ['label' => 'Blog',       'route' => 'blog.index'],
         ['label' => 'Contacto',   'route' => 'contact'],
     ],
@@ -99,6 +99,17 @@ return [
     'seo' => [
         'canonical_url'            => env('JMSYNC_CANONICAL_URL', 'https://jmsync.es'),
         'force_canonical_redirect' => env('JMSYNC_FORCE_CANONICAL_REDIRECT', false),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Internationalization (Phase 2 - disabled until full EN review)
+    |--------------------------------------------------------------------------
+    */
+    'i18n' => [
+        'enabled'           => false,
+        'default_locale'    => 'es',
+        'supported_locales' => ['es', 'en'],
     ],
 
     /*

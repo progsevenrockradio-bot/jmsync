@@ -59,3 +59,4 @@ Rama: `fix/jmsync-audit-contact-panel` (basada en `origin/feature/chatgpt-agent-
 1. Revertir el código al commit anterior de producción (`git checkout <commit-previo>`) y restaurar la copia de seguridad de archivos y `public/build/`.
 2. Ejecutar `php artisan optimize:clear`.
 3. Si se ejecutaron las migraciones `2026_01_01_000001_create_pages_table` y `2026_01_01_000002_create_redirects_table`, restaurar el respaldo de base de datos o ejecutar `php artisan migrate:rollback --step=2` (sin usar `migrate:fresh`).
+

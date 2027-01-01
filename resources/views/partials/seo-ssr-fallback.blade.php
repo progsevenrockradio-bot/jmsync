@@ -6,19 +6,19 @@
     $heading = $seo['og_title'] ?? $seo['title'] ?? 'JMSync';
 
     if ($component === 'Home') {
-        $heading = $props['homeContent']['hero_title'] ?? 'Trusted Design Partner';
+        $heading = $props['homeContent']['hero_title'] ?? 'Soluciones informáticas para tu negocio';
     } elseif ($component === 'Services') {
-        $heading = 'Nuestros Servicios';
+        $heading = $props['pageContent']['hero_title'] ?? 'Servicios tecnológicos para empresas y profesionales';
     } elseif ($component === 'Portfolio/Index') {
-        $heading = 'Nuestro Portfolio';
+        $heading = $props['pageContent']['hero_title'] ?? 'Proyectos y soluciones tecnológicas';
     } elseif ($component === 'Portfolio/Show') {
         $heading = $props['project']['title'] ?? $heading;
     } elseif ($component === 'Blog/Index') {
-        $heading = 'Noticias y Actualidad';
+        $heading = $props['pageContent']['hero_title'] ?? 'Consejos y soluciones tecnológicas';
     } elseif ($component === 'Blog/Show') {
         $heading = $props['post']['title'] ?? $heading;
     } elseif ($component === 'Contact') {
-        $heading = 'Contacto';
+        $heading = $props['pageContent']['hero_title'] ?? 'Hablemos de tu proyecto';
     } elseif ($component === 'Page') {
         $heading = $props['cmsPage']['hero_title'] ?? $props['cmsPage']['title'] ?? $heading;
     }

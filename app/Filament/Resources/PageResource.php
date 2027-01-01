@@ -51,6 +51,17 @@ class PageResource extends Resource
                             ->unique(ignoreRecord: true)
                             ->disabled(fn (?Page $record): bool => $record !== null && in_array($record->slug, ['home', 'servicios', 'portfolio', 'blog', 'contacto', 'aviso-legal', 'politica-privacidad', 'politica-cookies'], true))
                             ->maxLength(255),
+                        Select::make('locale')
+                            ->label('Idioma')
+                            ->options([
+                                'es' => 'Español (es)',
+                                'en' => 'English (en — Fase 2)',
+                            ])
+                            ->default('es')
+                            ->required(),
+                        TextInput::make('translation_group')
+                            ->label('Grupo de traducción (Fase 2)')
+                            ->maxLength(100),
                         Select::make('status')
                             ->label('Estado')
                             ->options([

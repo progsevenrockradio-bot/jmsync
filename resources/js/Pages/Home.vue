@@ -17,42 +17,50 @@ const props = defineProps({
             <!-- Left: Heading + CTA -->
             <div class="hero-left">
                 <h1 class="hero-heading">
-                    <span class="hero-word-1">trusted</span>
-                    <span class="hero-word-2">design</span>
-                    <span class="hero-word-3">partner</span>
+                    {{ homeContent?.hero_title || 'Soluciones informáticas para tu negocio' }}
                 </h1>
-                <Link href="/contacto" class="btn-jmsync hero-cta">
-                    {{ homeContent?.cta_primary_label || 'RESERVA UNA CONSULTA GRATUITA' }}
-                </Link>
+                <p class="hero-desc hero-desc--left">
+                    {{ homeContent?.hero_subtitle || 'Soporte informático, desarrollo web e integración de sistemas para pymes y profesionales en Elche y Alicante. Te ayudo a mantener tus equipos y aplicaciones en funcionamiento y simplificar procesos.' }}
+                </p>
+                <div class="hero-actions">
+                    <Link href="/contacto" class="btn-jmsync btn-jmsync-accent hero-cta">
+                        {{ homeContent?.cta_primary_label || 'Solicitar presupuesto' }}
+                    </Link>
+                    <Link href="/servicios" class="btn-jmsync hero-cta">
+                        {{ homeContent?.cta_secondary_label || 'Ver servicios' }}
+                    </Link>
+                </div>
             </div>
 
-            <!-- Center: 3D Object visual -->
+            <!-- Center: Visual + Trust block -->
             <div class="hero-center">
                 <div class="hero-blob-wrap">
                     <div class="hero-blob"></div>
                 </div>
-                <p class="hero-desc">
-                    {{ homeContent?.hero_subtitle || 'Somos una agencia creativa que ofrece una amplia gama de servicios para ayudar a empresas y organizaciones con sus necesidades creativas y de marketing.' }}
+                <p class="hero-trust">
+                    {{ homeContent?.trust_block || 'Más de 25 años de trayectoria en tecnología, con experiencia en soporte, sistemas, redes, atención técnica a empresas y desarrollo de soluciones informáticas. Atención presencial en Elche y Alicante y remota según el proyecto.' }}
                 </p>
             </div>
         </div>
     </section>
 
-    <!-- ====================== ABOUT / POWER SECTION ====================== -->
+    <!-- ====================== ABOUT / SOBRE MÍ SECTION ====================== -->
     <section class="power-section">
         <div class="power-inner">
             <div class="power-heading-wrap">
                 <h2 class="power-heading">
-                    Experimenta el poder del<br />
-                    marketing digital con <span class="text-outline">JMSYNC</span>
+                    {{ homeContent?.about_heading || 'Sobre mí' }}
                 </h2>
             </div>
             <div class="power-content">
                 <p class="power-desc">
-                    {{ homeContent?.about_body || 'Somos una agencia creativa que proporciona una amplia gama de servicios para ayudar a empresas y organizaciones con sus necesidades creativas y de marketing. Las agencias creativas a menudo emplean un equipo de expertos en varios campos creativos, como diseño, publicidad, redacción, desarrollo web, marketing en redes sociales y branding.' }}
+                    {{ homeContent?.about_body || 'Soy José Manuel Font Acuña. Trabajo con pymes y profesionales para resolver necesidades informáticas y transformar tareas repetitivas en procesos más eficientes. Mi experiencia combina soporte al usuario, mantenimiento de equipos, redes, sistemas, gestión técnica y desarrollo web. Analizo cada necesidad, propongo una solución proporcionada y verifico su funcionamiento.' }}
+                </p>
+                <p v-if="homeContent?.show_accreditation && homeContent?.accreditation_text" class="power-accreditation">
+                    {{ homeContent.accreditation_text }}
                 </p>
                 <Link href="/servicios" class="btn-jmsync">
-                    MÁS SOBRE NOSOTROS
+                    Ver servicios
                 </Link>
             </div>
         </div>
@@ -73,59 +81,55 @@ const props = defineProps({
             <div class="services-header">
                 <div>
                     <h2 class="section-heading">
-                        Explora Nuestra Gama de<br />
-                        <span class="text-outline">SERVICIOS</span>
+                        Servicios <span class="text-outline">principales</span>
                     </h2>
                 </div>
                 <Link href="/servicios" class="btn-jmsync">
-                    TODOS LOS SERVICIOS
+                    Ver todos los servicios
                 </Link>
             </div>
 
-            <!-- Service items (numbered) -->
+            <!-- 3 Service Cards -->
             <div class="service-list">
-                <div class="service-item">
+                <div
+                    v-for="(svc, idx) in (homeContent?.services_cards || [
+                        { num: '01', title: 'Soporte informático y sistemas', desc: 'Mantenimiento de equipos, resolución de incidencias y configuración de redes.' },
+                        { num: '02', title: 'Desarrollo web y comercio electrónico', desc: 'Creación y mantenimiento de sitios web y tiendas WooCommerce.' },
+                        { num: '03', title: 'Integración y automatización', desc: 'Conexión de aplicaciones, automatización de tareas y mejora de procesos digitales.' },
+                    ])"
+                    :key="svc.num"
+                    :class="['service-item', { 'service-item--reverse': idx === 1 }]"
+                >
                     <div class="service-left">
-                        <span class="section-number">01 —</span>
-                        <h3 class="service-title">
-                            Definición de <span class="text-outline-gold">OBJETIVOS</span>
-                        </h3>
-                        <p class="service-desc">
-                            Trabajamos contigo para definir objetivos claros y estrategias efectivas que impulsen el crecimiento de tu negocio.
-                        </p>
+                        <span class="section-number">{{ svc.num }} —</span>
+                        <h3 class="service-title">{{ svc.title }}</h3>
+                        <p class="service-desc">{{ svc.desc }}</p>
                     </div>
                     <div class="service-right">
-                        <div class="service-visual service-visual--gold"></div>
+                        <div :class="['service-visual', idx === 0 ? 'service-visual--gold' : (idx === 2 ? 'service-visual--blue' : '')]"></div>
                     </div>
                 </div>
+            </div>
 
-                <div class="service-item service-item--reverse">
-                    <div class="service-left">
-                        <span class="section-number">02 —</span>
-                        <h3 class="service-title">
-                            Visual y <span class="text-outline">CONTENIDO</span>
-                        </h3>
-                        <p class="service-desc">
-                            Creamos identidades visuales impactantes y contenido que conecta con tu audiencia y refleja los valores de tu marca.
-                        </p>
-                    </div>
-                    <div class="service-right">
-                        <div class="service-visual service-visual--cyan"></div>
-                    </div>
-                </div>
-
-                <div class="service-item">
-                    <div class="service-left">
-                        <span class="section-number">03 —</span>
-                        <h3 class="service-title">
-                            Testing y <span class="text-outline-gold">LANZAMIENTO</span>
-                        </h3>
-                        <p class="service-desc">
-                            Garantizamos que cada proyecto sea probado exhaustivamente antes del lanzamiento para asegurar una experiencia perfecta.
-                        </p>
-                    </div>
-                    <div class="service-right">
-                        <div class="service-visual service-visual--blue"></div>
+            <!-- Cómo trabajo (4 pasos) -->
+            <div class="process-wrap">
+                <h2 class="section-heading" style="margin-top: 80px;">
+                    Cómo <span class="text-outline">trabajo</span>
+                </h2>
+                <div class="process-grid">
+                    <div
+                        v-for="step in (homeContent?.process_steps || [
+                            { num: '1', title: 'Diagnóstico', desc: 'Comprender la necesidad, el entorno y los objetivos.' },
+                            { num: '2', title: 'Propuesta', desc: 'Definir alcance, prioridades y presupuesto.' },
+                            { num: '3', title: 'Implementación', desc: 'Realizar la intervención acordada y comprobar el funcionamiento.' },
+                            { num: '4', title: 'Seguimiento', desc: 'Documentar los cambios y acordar mantenimiento si corresponde.' },
+                        ])"
+                        :key="step.num"
+                        class="process-card"
+                    >
+                        <span class="section-number">0{{ step.num }}</span>
+                        <h3 class="process-title">{{ step.title }}</h3>
+                        <p class="process-desc">{{ step.desc }}</p>
                     </div>
                 </div>
             </div>
@@ -137,9 +141,9 @@ const props = defineProps({
         <div class="portfolio-inner">
             <div class="portfolio-header">
                 <h2 class="section-heading">
-                    Nuestro <span class="text-outline">PORTFOLIO</span>
+                    Proyectos <span class="text-outline">destacados</span>
                 </h2>
-                <Link href="/portfolio" class="btn-jmsync">VER TODO</Link>
+                <Link href="/portfolio" class="btn-jmsync">Ver proyectos</Link>
             </div>
 
             <div class="portfolio-grid">
@@ -220,12 +224,11 @@ const props = defineProps({
     <section class="cta-section">
         <div class="cta-inner">
             <h2 class="section-heading">
-                ¿Listo para comenzar<br />
-                tu <span class="text-outline">PROYECTO</span>?
+                {{ homeContent?.cta_bottom_title || '¿Listo para mejorar tus procesos y sistemas?' }}
             </h2>
-            <p class="cta-desc">Cuéntanos tu idea y la convertimos en realidad.</p>
+            <p class="cta-desc">{{ homeContent?.cta_bottom_desc || 'Cuéntame qué necesitas y definiremos una solución proporcionada y verificable.' }}</p>
             <Link href="/contacto" class="btn-jmsync btn-jmsync-accent" style="font-size:0.85rem;padding:16px 48px;">
-                CONTÁCTANOS
+                {{ homeContent?.cta_bottom_label || 'Solicitar presupuesto' }}
             </Link>
         </div>
     </section>
@@ -255,24 +258,79 @@ const props = defineProps({
 }
 
 .hero-heading {
-    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-size: clamp(2.4rem, 4.5vw, 3.8rem);
     font-weight: 900;
-    line-height: 1.0;
+    line-height: 1.08;
     color: #fff;
-    display: flex;
-    flex-direction: column;
+    margin-bottom: 20px;
 }
 
-.hero-word-2,
-.hero-word-3 {
-    display: block;
+.hero-desc--left {
+    text-align: left;
+    margin: 0;
+    max-width: 540px;
+    font-size: 1rem;
+    color: #cbd5e1;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 32px;
 }
 
 .hero-cta {
     display: inline-block;
-    margin-top: 40px;
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+}
+
+.hero-trust {
+    font-size: 0.92rem;
+    color: #cbd5e1;
+    line-height: 1.7;
+    text-align: center;
+    max-width: 440px;
+    margin: 0 auto;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.02);
+    padding: 20px;
+}
+
+.power-accreditation {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    border-left: 2px solid var(--jmsync-accent);
+    padding-left: 12px;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.process-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 28px;
+}
+
+.process-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 12px 0 10px;
+}
+
+.process-desc {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    line-height: 1.6;
+    margin: 0;
 }
 
 .hero-blob-wrap {
@@ -600,7 +658,8 @@ const props = defineProps({
         grid-template-columns: 1fr 1fr;
     }
     .portfolio-grid,
-    .blog-grid { grid-template-columns: repeat(2, 1fr); }
+    .blog-grid,
+    .process-grid { grid-template-columns: repeat(2, 1fr); }
     .service-item { grid-template-columns: 1fr; gap: 40px; }
     .service-item--reverse { direction: ltr; }
     .power-inner { grid-template-columns: 1fr; gap: 40px; }
@@ -615,7 +674,8 @@ const props = defineProps({
     .hero-heading { font-size: 3rem; }
     .hero-blob { width: 240px; height: 240px; }
     .portfolio-grid,
-    .blog-grid { grid-template-columns: 1fr; }
+    .blog-grid,
+    .process-grid { grid-template-columns: 1fr; }
     .services-header,
     .portfolio-header,
     .blog-header { flex-direction: column; gap: 20px; }

@@ -2,6 +2,10 @@
 import { computed, ref } from 'vue';
 import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
 
+const props = defineProps({
+    pageContent: Object,
+});
+
 const page = usePage();
 
 const contactAddress = computed(() => {
@@ -62,7 +66,7 @@ function submit() {
 
     <div class="cmsmasters_headline">
         <div class="cmsmasters_headline_inner">
-            <h1 class="cmsmasters_headline_title">Contacto</h1>
+            <h1 class="cmsmasters_headline_title">{{ pageContent?.hero_title || 'Hablemos de tu proyecto' }}</h1>
         </div>
     </div>
 
@@ -73,12 +77,11 @@ function submit() {
             <!-- Left: Contact Info -->
             <div>
                 <h2 class="contact-heading">
-                    ¿Tienes un proyecto en mente?<br />
-                    <span class="text-outline">Hablemos</span>
+                    ¿En qué puedo ayudarte?
                 </h2>
 
                 <p class="contact-intro">
-                    Estamos aquí para ayudarte a transformar tus ideas en productos digitales de gran impacto. Ponte en contacto con nosotros hoy mismo y nuestro equipo te responderá lo antes posible.
+                    {{ pageContent?.hero_subtitle || 'Cuéntame qué necesitas resolver y cómo trabajas actualmente. Revisaré tu consulta para definir el alcance y proponerte una solución adecuada.' }}
                 </p>
 
                 <div v-if="hasContactInfo" class="contact-info-list">
@@ -241,7 +244,7 @@ function submit() {
                             style="width: 100%; cursor: pointer;"
                             :disabled="form.processing"
                         >
-                            {{ form.processing ? 'Enviando...' : 'Enviar Mensaje' }}
+                            {{ form.processing ? 'Enviando...' : 'Enviar consulta' }}
                         </button>
 
                     </form>
