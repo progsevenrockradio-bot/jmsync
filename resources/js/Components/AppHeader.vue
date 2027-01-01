@@ -79,9 +79,11 @@ function isActive(href) {
                 <!-- Mobile burger button -->
                 <button
                     class="responsive_nav resp_mid_nav cmsmasters_theme_icon_resp_nav"
-                    style="display:none;background:none;border:none;cursor:pointer;padding:8px;"
+                    style="display:none;background:none;border:none;cursor:pointer;padding:10px;color:#fff;min-width:44px;min-height:44px;"
                     @click="mobileOpen = !mobileOpen"
-                    aria-label="Menu"
+                    :aria-expanded="mobileOpen"
+                    aria-controls="mobile-nav"
+                    aria-label="Abrir menú de navegación"
                 >
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <line x1="3" y1="6" x2="21" y2="6"/>
@@ -95,6 +97,7 @@ function isActive(href) {
         <!-- Mobile nav overlay -->
         <transition name="slide-down">
             <div
+                id="mobile-nav"
                 v-if="mobileOpen"
                 style="background:rgba(13,14,18,0.98);padding:20px 24px;border-top:1px solid rgba(255,255,255,0.08);"
             >
@@ -103,9 +106,19 @@ function isActive(href) {
                         <li v-for="item in nav?.primary" :key="item.label">
                             <a
                                 :href="item.href"
+                                :target="item.open_new_tab ? '_blank' : '_self'"
                                 style="display:block;padding:12px 0;font-size:1rem;font-weight:500;color:#fff;border-bottom:1px solid rgba(255,255,255,0.05);"
                                 @click="mobileOpen = false"
                             >{{ item.label }}</a>
+                            <ul v-if="item.children?.length" style="list-style:none;margin:0;padding:0 0 8px 16px;">
+                                <li v-for="child in item.children" :key="child.label">
+                                    <a
+                                        :href="child.href"
+                                        style="display:block;padding:8px 0;font-size:0.9rem;color:rgba(255,255,255,0.75);"
+                                        @click="mobileOpen = false"
+                                    >{{ child.label }}</a>
+                                </li>
+                            </ul>
                         </li>
                     </ul>
                 </nav>

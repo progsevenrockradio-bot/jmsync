@@ -64,10 +64,14 @@ function subscribe() {
                         <span class="footer_contact_icon">📞</span>
                         <a :href="'tel:' + site.footer.phone">{{ site.footer.phone }}</a>
                     </div>
+                    <div class="footer_contact_item" v-if="site?.social?.linkedin">
+                        <span class="footer_contact_icon">in</span>
+                        <a :href="site.social.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn Servicios</a>
+                    </div>
                 </div>
 
                 <!-- Col 4: Newsletter -->
-                <div class="footer_col" v-if="site?.footer?.show_newsletter !== false">
+                <div class="footer_col" v-if="site?.footer?.show_newsletter === true">
                     <h3 class="footer_newsletter_title">Suscríbete a Nuestro</h3>
                     <p class="footer_newsletter_subtitle">NEWSLETTER</p>
                     <form class="footer_newsletter_form" @submit.prevent="subscribe">
@@ -89,6 +93,11 @@ function subscribe() {
             <!-- Copyright bar -->
             <div class="footer_copyright copyright">
                 <span v-html="site?.footer?.copyright || '&copy; ' + new Date().getFullYear() + ' JMSync. Todos los derechos reservados.'" />
+                <nav aria-label="Enlaces legales" style="margin-top: 10px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                    <a href="/aviso-legal">Aviso Legal</a>
+                    <a href="/politica-privacidad">Política de Privacidad</a>
+                    <a href="/politica-cookies">Política de Cookies</a>
+                </nav>
             </div>
 
         </div>

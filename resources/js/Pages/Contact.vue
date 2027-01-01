@@ -1,8 +1,29 @@
 <script setup>
-import { ref } from 'vue';
-import { Head, useForm, usePage } from '@inertiajs/vue3';
+import { computed, ref } from 'vue';
+import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
+
+const props = defineProps({
+    pageContent: Object,
+});
 
 const page = usePage();
+
+const contactAddress = computed(() => {
+    const val = page.props.site?.footer?.address;
+    return typeof val === 'string' && val.trim() !== '' ? val.trim() : null;
+});
+
+const contactEmail = computed(() => {
+    const val = page.props.site?.footer?.email;
+    return typeof val === 'string' && val.trim() !== '' ? val.trim() : null;
+});
+
+const contactPhone = computed(() => {
+    const val = page.props.site?.footer?.phone;
+    return typeof val === 'string' && val.trim() !== '' ? val.trim() : null;
+});
+
+const hasContactInfo = computed(() => Boolean(contactAddress.value || contactEmail.value || contactPhone.value));
 
 const form = useForm({
     name: '',
@@ -14,15 +35,27 @@ const form = useForm({
 });
 
 const formSuccess = ref(false);
+const rateLimitError = ref('');
 
 function submit() {
+    formSuccess.value = false;
+    rateLimitError.value = '';
+
     form.post('/contacto', {
+        preserveScroll: true,
         onSuccess: () => {
-            form.reset();
-            formSuccess.value = true;
-            setTimeout(() => {
-                formSuccess.value = false;
-            }, 6000);
+            if (page.props.flash?.success && !page.props.flash?.error) {
+                form.reset();
+                formSuccess.value = true;
+                setTimeout(() => {
+                    formSuccess.value = false;
+                }, 6000);
+            }
+        },
+        onError: (errors) => {
+            if (!Object.keys(errors).length) {
+                rateLimitError.value = 'Has realizado demasiados intentos seguidos. Por favor, espera un minuto e inténtalo de nuevo.';
+            }
         },
     });
 }
@@ -33,50 +66,49 @@ function submit() {
 
     <div class="cmsmasters_headline">
         <div class="cmsmasters_headline_inner">
-            <h1 class="cmsmasters_headline_title">Contacto</h1>
+            <h1 class="cmsmasters_headline_title">{{ pageContent?.hero_title || 'Hablemos de tu proyecto' }}</h1>
         </div>
     </div>
 
-    <section class="contact-section-detail" style="padding: 80px 40px; max-width: 1200px; margin: 0 auto;">
-        
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;">
-            
+    <section class="contact-section-detail">
+
+        <div class="contact-grid">
+
             <!-- Left: Contact Info -->
             <div>
-                <h2 style="font-size: 2.2rem; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 24px; text-transform: uppercase;">
-                    ¿Tienes un proyecto en mente?<br />
-                    <span class="text-outline">Hablemos</span>
+                <h2 class="contact-heading">
+                    ¿En qué puedo ayudarte?
                 </h2>
-                
-                <p style="font-size: 0.95rem; color: rgba(255,255,255,0.6); line-height: 1.8; margin-bottom: 48px;">
-                    Estamos aquí para ayudarte a transformar tus ideas en productos digitales de gran impacto. Ponte en contacto con nosotros hoy mismo y nuestro equipo te responderá lo antes posible.
+
+                <p class="contact-intro">
+                    {{ pageContent?.hero_subtitle || 'Cuéntame qué necesitas resolver y cómo trabajas actualmente. Revisaré tu consulta para definir el alcance y proponerte una solución adecuada.' }}
                 </p>
 
-                <div style="display: flex; flex-direction: column; gap: 24px;">
-                    <div style="display: flex; gap: 16px; align-items: flex-start;">
-                        <span style="font-size: 1.5rem; color: #4dd8e3;">📍</span>
+                <div v-if="hasContactInfo" class="contact-info-list">
+                    <div v-if="contactAddress" class="contact-info-item">
+                        <span class="contact-info-icon">📍</span>
                         <div>
-                            <strong style="color: #fff; display: block; font-size: 0.95rem; margin-bottom: 4px;">Ubicación</strong>
-                            <span style="color: rgba(255,255,255,0.6); font-size: 0.9rem;">{{ page.props.site?.footer?.address || 'Madrid, España' }}</span>
+                            <strong class="contact-info-label">Ubicación</strong>
+                            <span class="contact-info-value">{{ contactAddress }}</span>
                         </div>
                     </div>
 
-                    <div style="display: flex; gap: 16px; align-items: flex-start;">
-                        <span style="font-size: 1.5rem; color: #4dd8e3;">✉</span>
+                    <div v-if="contactEmail" class="contact-info-item">
+                        <span class="contact-info-icon">✉</span>
                         <div>
-                            <strong style="color: #fff; display: block; font-size: 0.95rem; margin-bottom: 4px;">Email</strong>
-                            <a :href="'mailto:' + (page.props.site?.footer?.email || 'admin@jmsync.es')" style="color: rgba(255,255,255,0.6); font-size: 0.9rem;">
-                                {{ page.props.site?.footer?.email || 'admin@jmsync.es' }}
+                            <strong class="contact-info-label">Email</strong>
+                            <a :href="'mailto:' + contactEmail" class="contact-info-value">
+                                {{ contactEmail }}
                             </a>
                         </div>
                     </div>
 
-                    <div style="display: flex; gap: 16px; align-items: flex-start;">
-                        <span style="font-size: 1.5rem; color: #4dd8e3;">📞</span>
+                    <div v-if="contactPhone" class="contact-info-item">
+                        <span class="contact-info-icon">📞</span>
                         <div>
-                            <strong style="color: #fff; display: block; font-size: 0.95rem; margin-bottom: 4px;">Teléfono</strong>
-                            <a :href="'tel:' + (page.props.site?.footer?.phone || '+34600000000')" style="color: rgba(255,255,255,0.6); font-size: 0.9rem;">
-                                {{ page.props.site?.footer?.phone || '+34 600 000 000' }}
+                            <strong class="contact-info-label">Teléfono</strong>
+                            <a :href="'tel:' + contactPhone" class="contact-info-value">
+                                {{ contactPhone }}
                             </a>
                         </div>
                     </div>
@@ -85,84 +117,126 @@ function submit() {
 
             <!-- Right: Contact Form -->
             <div>
-                <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); padding: 48px;">
-                    <h3 style="font-size: 1.5rem; font-weight: 700; color: #fff; margin-bottom: 32px;">
+                <div class="contact-form-card">
+                    <h3 class="contact-form-title">
                         Envíanos un Mensaje
                     </h3>
 
                     <!-- Success Alert -->
                     <div
-                        v-if="formSuccess || page.props.flash?.success"
-                        style="background: rgba(77,216,227,0.1); border: 1px solid #4dd8e3; color: #4dd8e3; padding: 16px; margin-bottom: 24px; font-size: 0.9rem;"
+                        v-if="(formSuccess || page.props.flash?.success) && !page.props.flash?.error"
+                        class="contact-alert contact-alert--success"
                     >
                         {{ page.props.flash?.success || '¡Mensaje enviado con éxito! Te responderemos muy pronto.' }}
                     </div>
 
-                    <form @submit.prevent="submit" style="display: flex; flex-direction: column; gap: 20px;">
-                        
+                    <!-- Error Alert -->
+                    <div
+                        v-if="page.props.flash?.error || rateLimitError"
+                        class="contact-alert contact-alert--error"
+                    >
+                        {{ page.props.flash?.error || rateLimitError }}
+                    </div>
+
+                    <form @submit.prevent="submit" class="contact-form">
+
                         <!-- Honeypot -->
-                        <input v-model="form.website" type="text" style="display:none;" name="website" />
+                        <div class="contact-honeypot" aria-hidden="true">
+                            <input
+                                v-model="form.website"
+                                type="text"
+                                name="website"
+                                tabindex="-1"
+                                autocomplete="off"
+                            />
+                        </div>
 
                         <div>
+                            <label for="contact-name" class="contact-label">Nombre completo *</label>
                             <input
+                                id="contact-name"
                                 v-model="form.name"
                                 type="text"
-                                placeholder="Nombre completo *"
+                                name="name"
+                                autocomplete="name"
+                                placeholder="Tu nombre y apellidos"
                                 required
-                                style="width: 100%; background: transparent; border: 1px solid rgba(255,255,255,0.15); padding: 14px; color: #fff; font-size: 0.9rem; outline: none; transition: border-color 0.2s;"
-                                onfocus="this.style.borderColor='#4dd8e3'"
-                                onblur="this.style.borderColor='rgba(255,255,255,0.15)'"
+                                :aria-invalid="Boolean(form.errors.name)"
+                                :aria-describedby="form.errors.name ? 'contact-name-error' : undefined"
+                                class="contact-input"
                             />
-                            <span v-if="form.errors.name" style="color: #ff4500; font-size: 0.75rem; margin-top: 4px; display: block;">{{ form.errors.name }}</span>
+                            <span v-if="form.errors.name" id="contact-name-error" role="alert" class="contact-error">{{ form.errors.name }}</span>
                         </div>
 
                         <div>
+                            <label for="contact-email" class="contact-label">Correo electrónico *</label>
                             <input
+                                id="contact-email"
                                 v-model="form.email"
                                 type="email"
-                                placeholder="Email *"
+                                name="email"
+                                autocomplete="email"
+                                placeholder="tu@correo.es"
                                 required
-                                style="width: 100%; background: transparent; border: 1px solid rgba(255,255,255,0.15); padding: 14px; color: #fff; font-size: 0.9rem; outline: none; transition: border-color 0.2s;"
-                                onfocus="this.style.borderColor='#4dd8e3'"
-                                onblur="this.style.borderColor='rgba(255,255,255,0.15)'"
+                                :aria-invalid="Boolean(form.errors.email)"
+                                :aria-describedby="form.errors.email ? 'contact-email-error' : undefined"
+                                class="contact-input"
                             />
-                            <span v-if="form.errors.email" style="color: #ff4500; font-size: 0.75rem; margin-top: 4px; display: block;">{{ form.errors.email }}</span>
+                            <span v-if="form.errors.email" id="contact-email-error" role="alert" class="contact-error">{{ form.errors.email }}</span>
                         </div>
 
                         <div>
+                            <label for="contact-phone" class="contact-label">Teléfono (opcional)</label>
                             <input
+                                id="contact-phone"
                                 v-model="form.phone"
-                                type="text"
-                                placeholder="Teléfono"
-                                style="width: 100%; background: transparent; border: 1px solid rgba(255,255,255,0.15); padding: 14px; color: #fff; font-size: 0.9rem; outline: none; transition: border-color 0.2s;"
-                                onfocus="this.style.borderColor='#4dd8e3'"
-                                onblur="this.style.borderColor='rgba(255,255,255,0.15)'"
+                                type="tel"
+                                name="phone"
+                                autocomplete="tel"
+                                placeholder="+34 ..."
+                                :aria-invalid="Boolean(form.errors.phone)"
+                                :aria-describedby="form.errors.phone ? 'contact-phone-error' : undefined"
+                                class="contact-input"
                             />
+                            <span v-if="form.errors.phone" id="contact-phone-error" role="alert" class="contact-error">{{ form.errors.phone }}</span>
                         </div>
 
                         <div>
+                            <label for="contact-subject" class="contact-label">Asunto (opcional)</label>
                             <input
+                                id="contact-subject"
                                 v-model="form.subject"
                                 type="text"
-                                placeholder="Asunto"
-                                style="width: 100%; background: transparent; border: 1px solid rgba(255,255,255,0.15); padding: 14px; color: #fff; font-size: 0.9rem; outline: none; transition: border-color 0.2s;"
-                                onfocus="this.style.borderColor='#4dd8e3'"
-                                onblur="this.style.borderColor='rgba(255,255,255,0.15)'"
+                                name="subject"
+                                autocomplete="off"
+                                placeholder="Motivo de la consulta"
+                                :aria-invalid="Boolean(form.errors.subject)"
+                                :aria-describedby="form.errors.subject ? 'contact-subject-error' : undefined"
+                                class="contact-input"
                             />
+                            <span v-if="form.errors.subject" id="contact-subject-error" role="alert" class="contact-error">{{ form.errors.subject }}</span>
                         </div>
 
                         <div>
+                            <label for="contact-message" class="contact-label">Mensaje *</label>
                             <textarea
+                                id="contact-message"
                                 v-model="form.message"
-                                placeholder="Mensaje *"
+                                name="message"
+                                placeholder="Cuéntanos brevemente tu proyecto o consulta"
                                 required
                                 rows="5"
-                                style="width: 100%; background: transparent; border: 1px solid rgba(255,255,255,0.15); padding: 14px; color: #fff; font-size: 0.9rem; outline: none; transition: border-color 0.2s; resize: vertical;"
-                                onfocus="this.style.borderColor='#4dd8e3'"
-                                onblur="this.style.borderColor='rgba(255,255,255,0.15)'"
+                                :aria-invalid="Boolean(form.errors.message)"
+                                :aria-describedby="form.errors.message ? 'contact-message-error' : undefined"
+                                class="contact-input contact-textarea"
                             ></textarea>
-                            <span v-if="form.errors.message" style="color: #ff4500; font-size: 0.75rem; margin-top: 4px; display: block;">{{ form.errors.message }}</span>
+                            <span v-if="form.errors.message" id="contact-message-error" role="alert" class="contact-error">{{ form.errors.message }}</span>
                         </div>
+
+                        <p class="contact-privacy-note">
+                            Al enviar este formulario aceptas el tratamiento de tus datos exclusivamente para responder a tu consulta conforme a nuestra
+                            <Link href="/politica-privacidad" class="contact-privacy-link">Política de Privacidad</Link>.
+                        </p>
 
                         <button
                             type="submit"
@@ -170,7 +244,7 @@ function submit() {
                             style="width: 100%; cursor: pointer;"
                             :disabled="form.processing"
                         >
-                            {{ form.processing ? 'Enviando...' : 'Enviar Mensaje' }}
+                            {{ form.processing ? 'Enviando...' : 'Enviar consulta' }}
                         </button>
 
                     </form>
@@ -181,3 +255,174 @@ function submit() {
 
     </section>
 </template>
+
+<style scoped>
+.contact-section-detail {
+    padding: 80px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+}
+
+.contact-heading {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+}
+
+.contact-intro {
+    font-size: 0.95rem;
+    color: #cbd5e1;
+    line-height: 1.8;
+    margin-bottom: 48px;
+}
+
+.contact-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.contact-info-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.contact-info-icon {
+    font-size: 1.5rem;
+    color: #4dd8e3;
+}
+
+.contact-info-label {
+    color: #fff;
+    display: block;
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+}
+
+.contact-info-value {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    word-break: break-word;
+}
+
+.contact-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-bottom: 8px;
+}
+
+.contact-privacy-note {
+    font-size: 0.8rem;
+    color: #cbd5e1;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.contact-privacy-link {
+    color: #4dd8e3;
+    text-decoration: underline;
+}
+
+.contact-form-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 48px;
+}
+
+.contact-form-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 32px;
+}
+
+.contact-alert {
+    padding: 16px;
+    margin-bottom: 24px;
+    font-size: 0.9rem;
+}
+
+.contact-alert--success {
+    background: rgba(77,216,227,0.1);
+    border: 1px solid #4dd8e3;
+    color: #4dd8e3;
+}
+
+.contact-alert--error {
+    background: rgba(255,69,0,0.1);
+    border: 1px solid #ff4500;
+    color: #ff7a4d;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-honeypot {
+    position: absolute;
+    left: -9999px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.contact-input {
+    width: 100%;
+    box-sizing: border-box;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 14px;
+    color: #fff;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.contact-input:focus {
+    border-color: #4dd8e3;
+}
+
+.contact-textarea {
+    resize: vertical;
+}
+
+.contact-error {
+    color: #ff8a65;
+    font-size: 0.8rem;
+    margin-top: 6px;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .contact-section-detail {
+        padding: 48px 20px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .contact-heading {
+        font-size: 1.75rem;
+    }
+
+    .contact-form-card {
+        padding: 24px;
+    }
+}
+</style>

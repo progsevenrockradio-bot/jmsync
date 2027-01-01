@@ -17,8 +17,11 @@ const page = usePage();
 <template>
     <Head :title="title" />
 
+    <!-- Skip to main content -->
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
     <!-- Scroll to top button -->
-    <a href="javascript:void(0)" id="slide_top" class="cmsmasters_slide_top_icon">
+    <a href="#main-content" id="slide_top" class="cmsmasters_slide_top_icon" aria-label="Volver arriba">
         <span></span>
     </a>
 
@@ -36,9 +39,11 @@ const page = usePage();
             <!-- End Header -->
 
             <!-- Start Middle / Page Content -->
-            <div id="middle">
-                <slot />
-            </div>
+            <main id="main-content" tabindex="-1">
+                <div id="middle">
+                    <slot />
+                </div>
+            </main>
             <!-- End Middle -->
         </div>
         <!-- End Main -->

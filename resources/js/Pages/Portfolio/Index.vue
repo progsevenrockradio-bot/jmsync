@@ -5,6 +5,7 @@ import { Head, Link } from '@inertiajs/vue3';
 const props = defineProps({
     projects: Array,
     categories: Array,
+    pageContent: Object,
 });
 
 const activeCategory = ref('all');
@@ -18,15 +19,18 @@ const filteredProjects = computed(() => {
 </script>
 
 <template>
-    <Head title="Portfolio" />
+    <Head title="Proyectos" />
 
     <div class="cmsmasters_headline">
         <div class="cmsmasters_headline_inner">
-            <h1 class="cmsmasters_headline_title">Nuestro Portfolio</h1>
+            <h1 class="cmsmasters_headline_title">{{ pageContent?.hero_title || 'Proyectos y soluciones tecnológicas' }}</h1>
+            <p style="color:#cbd5e1;margin-top:16px;max-width:760px;line-height:1.7;">
+                {{ pageContent?.hero_subtitle || 'Una selección de proyectos que muestran cómo se aplican las tecnologías a necesidades concretas. Cada caso explica el objetivo, el trabajo realizado y el resultado comprobado.' }}
+            </p>
         </div>
     </div>
 
-    <section class="portfolio-list-section" style="padding: 80px 40px; max-width: 1200px; margin: 0 auto;">
+    <section class="portfolio-list-section" style="padding: 80px 24px; max-width: 1200px; margin: 0 auto;">
         
         <!-- Filter bar -->
         <div class="portfolio-filters" style="display: flex; gap: 16px; justify-content: center; margin-bottom: 48px; flex-wrap: wrap;">
@@ -49,7 +53,7 @@ const filteredProjects = computed(() => {
         </div>
 
         <!-- Project Grid -->
-        <div class="portfolio-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 30px;">
+        <div class="portfolio-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 30px;">
             <div
                 v-for="project in filteredProjects"
                 :key="project.id"

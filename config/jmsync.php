@@ -23,7 +23,7 @@ return [
         'top_bar_height'  => 40,
         'mid_height'      => 80,
         'show_search'     => true,
-        'top_info'        => 'New York, NY 10013 &nbsp;|&nbsp; <a href="mailto:example@example.com">example@example.com</a> &nbsp;|&nbsp; +1-800-123-4567',
+        'top_info'        => 'Elche/Alicante &nbsp;|&nbsp; <a href="mailto:contacto@jmsync.es">contacto@jmsync.es</a>',
     ],
 
     /*
@@ -36,12 +36,12 @@ return [
         'show_logo'   => true,
         'show_nav'    => true,
         'show_social' => true,
-        'show_newsletter' => true,
-        'tagline'     => 'Lorem ipsum dolor sit amet consectetur. Eget ornare ac eleifend leo mauris suspendisse.',
-        'copyright'   => '&copy; ' . date('Y') . ' All Rights Reserved JMSync.',
-        'address'     => 'New York, NY 10013',
-        'email'       => 'example@example.com',
-        'phone'       => '+1-800-123-4567',
+        'show_newsletter' => false,
+        'tagline'     => 'Soluciones digitales a medida en diseño, desarrollo web y estrategia digital bajo la marca JMSync.',
+        'copyright'   => '&copy; ' . date('Y') . ' JMSync. Todos los derechos reservados.',
+        'address'     => 'Elche/Alicante',
+        'email'       => 'contacto@jmsync.es',
+        'phone'       => '',
     ],
 
     /*
@@ -52,7 +52,7 @@ return [
     'social' => [
         'facebook'  => '',
         'twitter'   => '',
-        'linkedin'  => '',
+        'linkedin'  => 'https://www.linkedin.com/services/page/b689023327869a3609/',
         'instagram' => '',
         'youtube'   => '',
         'github'    => '',
@@ -67,14 +67,14 @@ return [
     'nav_primary' => [
         ['label' => 'Inicio',     'route' => 'home',            'children' => []],
         ['label' => 'Servicios',  'route' => 'services',        'children' => []],
-        ['label' => 'Portfolio',  'route' => 'portfolio.index', 'children' => []],
+        ['label' => 'Proyectos',  'route' => 'portfolio.index', 'children' => []],
         ['label' => 'Blog',       'route' => 'blog.index',      'children' => []],
         ['label' => 'Contacto',   'route' => 'contact',         'children' => []],
     ],
 
     'nav_footer' => [
         ['label' => 'Servicios',  'route' => 'services'],
-        ['label' => 'Portfolio',  'route' => 'portfolio.index'],
+        ['label' => 'Proyectos',  'route' => 'portfolio.index'],
         ['label' => 'Blog',       'route' => 'blog.index'],
         ['label' => 'Contacto',   'route' => 'contact'],
     ],
@@ -85,10 +85,31 @@ return [
     |--------------------------------------------------------------------------
     */
     'contact' => [
-        'recipient_email' => env('MAIL_FROM_ADDRESS', 'admin@jmsync.es'),
+        'recipient_email' => env('JMSYNC_CONTACT_RECIPIENT', env('MAIL_TO_ADDRESS', 'contacto@jmsync.es')),
         'honeypot_field'  => 'website',  // spam protection
         'show_map'        => false,
         'map_embed_url'   => '',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | SEO & Canonical
+    |--------------------------------------------------------------------------
+    */
+    'seo' => [
+        'canonical_url'            => env('JMSYNC_CANONICAL_URL', 'https://jmsync.es'),
+        'force_canonical_redirect' => env('JMSYNC_FORCE_CANONICAL_REDIRECT', false),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Internationalization (Phase 2 - disabled until full EN review)
+    |--------------------------------------------------------------------------
+    */
+    'i18n' => [
+        'enabled'           => false,
+        'default_locale'    => 'es',
+        'supported_locales' => ['es', 'en'],
     ],
 
     /*

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Page;
 use App\Models\Project;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -32,9 +33,20 @@ class PortfolioController extends Controller
                 'featured'       => $p->featured,
             ]);
 
+        $page = null;
+        try {
+            $page = Page::published()->where('slug', 'portfolio')->first();
+        } catch (\Throwable) {
+            // Table may not exist before migrations
+        }
+
         return Inertia::render('Portfolio/Index', [
-            'projects'   => $projects,
-            'categories' => $categories,
+            'projects'    => $projects,
+            'categories'  => $categories,
+            'pageContent' => [
+                'hero_title'    => $page?->hero_title ?: 'Proyectos y soluciones tecnológicas',
+                'hero_subtitle' => $page?->hero_subtitle ?: 'Una selección de proyectos que muestran cómo se aplican las tecnologías a necesidades concretas. Cada caso explica el objetivo, el trabajo realizado y el resultado comprobado.',
+            ],
         ]);
     }
 

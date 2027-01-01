@@ -11,7 +11,7 @@
     --jmsync-accent-dark: #00c4cf;
     --jmsync-gold:        #c9a227;       /* Gold outline text */
     --jmsync-white:       #ffffff;
-    --jmsync-gray:        #9ca3af;
+    --jmsync-gray:        #b8bec8;
     --jmsync-border:      rgba(255,255,255,0.08);
     --jmsync-font-main:   'Outfit', 'Inter', sans-serif;
     --jmsync-transition:  all 0.3s ease;
@@ -24,6 +24,56 @@ body {
     font-family: var(--jmsync-font-main);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+/* ---------- Accessibility: Skip Link & Focus ---------- */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 10000;
+    background: var(--jmsync-accent);
+    color: var(--jmsync-bg);
+    padding: 12px 20px;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.skip-link:focus {
+    left: 16px;
+    top: 16px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--jmsync-accent);
+    outline-offset: 3px;
+}
+
+/* ---------- Page Headline ---------- */
+.cmsmasters_headline {
+    background: var(--jmsync-bg-2);
+    border-bottom: 1px solid var(--jmsync-border);
+    padding: 64px 40px 48px;
+}
+
+.cmsmasters_headline_inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.cmsmasters_headline_title {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 800;
+    color: var(--jmsync-white);
+    margin: 0;
+    line-height: 1.15;
+}
+
+@media (max-width: 768px) {
+    .cmsmasters_headline {
+        padding: 40px 20px 32px;
+    }
 }
 
 /* ---------- Scroll to top button ---------- */

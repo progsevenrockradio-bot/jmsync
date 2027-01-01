@@ -4,6 +4,7 @@ import { Head, Link } from '@inertiajs/vue3';
 const props = defineProps({
     posts: Object,
     categories: Array,
+    pageContent: Object,
 });
 </script>
 
@@ -12,13 +13,16 @@ const props = defineProps({
 
     <div class="cmsmasters_headline">
         <div class="cmsmasters_headline_inner">
-            <h1 class="cmsmasters_headline_title">Noticias y Actualidad</h1>
+            <h1 class="cmsmasters_headline_title">{{ pageContent?.hero_title || 'Consejos y soluciones tecnológicas' }}</h1>
+            <p style="color:#cbd5e1;margin-top:16px;max-width:760px;line-height:1.7;">
+                {{ pageContent?.hero_subtitle || 'Ideas prácticas para mantener tus equipos, cuidar tus datos y aprovechar mejor la tecnología, con explicaciones concretas y comprobables.' }}
+            </p>
         </div>
     </div>
 
-    <section class="blog-list-section" style="padding: 80px 40px; max-width: 1200px; margin: 0 auto;">
-        
-        <div style="display: grid; grid-template-columns: 3fr 1fr; gap: 60px;">
+    <section class="blog-list-section">
+
+        <div class="blog-list-grid">
             
             <!-- Left: Posts List -->
             <div>
@@ -91,3 +95,27 @@ const props = defineProps({
 
     </section>
 </template>
+
+<style scoped>
+.blog-list-section {
+    padding: 80px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.blog-list-grid {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 60px;
+}
+
+@media (max-width: 768px) {
+    .blog-list-section {
+        padding: 48px 20px;
+    }
+    .blog-list-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+</style>

@@ -31,31 +31,8 @@ class DatabaseSeeder extends Seeder
         $catMarketing = Category::updateOrCreate(['slug' => 'marketing'], ['name' => 'Marketing', 'type' => 'blog', 'order' => 1]);
         $catDesign = Category::updateOrCreate(['slug' => 'design-trends'], ['name' => 'Tendencias de Diseño', 'type' => 'blog', 'order' => 2]);
 
-        // 3. Default Site Settings
-        $settings = [
-            'site_name' => ['JMSync', 'text', 'general'],
-            'site_tagline' => ['Trusted Design Partner', 'text', 'general'],
-            'header_style' => ['default', 'text', 'header'],
-            'header_show_top_bar' => ['1', 'boolean', 'header'],
-            'header_top_info' => ['New York, NY 10013 &nbsp;|&nbsp; <a href="mailto:admin@jmsync.es">admin@jmsync.es</a>', 'text', 'header'],
-            'footer_type' => ['default', 'text', 'footer'],
-            'footer_tagline' => ['Somos una agencia creativa enfocada en ofrecer soluciones digitales óptimas y personalizadas bajo la marca jmsync.', 'text', 'footer'],
-            'footer_copyright' => ['&copy; ' . date('Y') . ' JMSync. Todos los derechos reservados.', 'text', 'footer'],
-            'footer_address' => ['Madrid, España', 'text', 'footer'],
-            'footer_email' => ['admin@jmsync.es', 'text', 'footer'],
-            'footer_phone' => ['+34 600 000 000', 'text', 'footer'],
-            'social_facebook' => ['https://facebook.com', 'text', 'social'],
-            'social_twitter' => ['https://twitter.com', 'text', 'social'],
-            'social_linkedin' => ['https://linkedin.com', 'text', 'social'],
-            'social_instagram' => ['https://instagram.com', 'text', 'social'],
-        ];
-
-        foreach ($settings as $key => $data) {
-            SiteSetting::updateOrCreate(
-                ['key' => $key],
-                ['value' => $data[0], 'type' => $data[1], 'group' => $data[2]]
-            );
-        }
+        // 3. Default Site Settings (idempotent, never overwrites existing values)
+        SiteSetting::ensureDefaults();
 
         // 4. Default Menu Items
         $menuPrimary = [
