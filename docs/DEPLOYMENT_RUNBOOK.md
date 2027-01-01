@@ -100,8 +100,12 @@ composer install --no-dev --optimize-autoloader
 sha256sum -c "$BACKUP_DIR/SHA256SUMS"
 mysql -u "<DB_USER>" -p "<DB_NAME>" < "$BACKUP_DIR/db_pre_deploy.sql"
 
-# Alternativa ligera si no hubo escrituras nuevas tras migrar:
-# php artisan migrate:rollback --step=3
+# Alternativa selectiva (sin borrar datos de posts, proyectos, borradores, ajustes ni mensajes):
+# Revertir únicamente las 3 migraciones nuevas de páginas/SEO en orden inverso:
+# php artisan migrate:rollback --path=database/migrations/2026_01_01_000003_add_locale_to_pages_table.php
+# php artisan migrate:rollback --path=database/migrations/2026_01_01_000002_create_redirects_table.php
+# php artisan migrate:rollback --path=database/migrations/2026_01_01_000001_create_pages_table.php
+# (Conservar 2025_01_02_000001_add_type_to_users_table y 2025_01_02_000002_create_api_tokens_table de la API de producción)
 
 # 4.3 Restaurar .env y limpiar cachés
 cp "$BACKUP_DIR/.env.bak" .env
@@ -110,3 +114,4 @@ php artisan config:cache
 php artisan route:cache
 php artisan view:cache
 ```
+
