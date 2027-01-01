@@ -16,7 +16,7 @@ const props = defineProps({
         </div>
     </div>
 
-    <section class="blog-detail-section" style="padding: 80px 40px; max-width: 900px; margin: 0 auto;">
+    <section class="blog-detail-section">
         
         <article>
             <!-- Meta -->
@@ -65,7 +65,7 @@ const props = defineProps({
             <h3 style="font-size: 1.5rem; font-weight: 800; color: #fff; margin-bottom: 40px; text-transform: uppercase; letter-spacing: 0.05em;">
                 Entradas <span class="text-outline">Relacionadas</span>
             </h3>
-            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+            <div class="related-posts-grid">
                 <div v-for="rel in relatedPosts" :key="rel.id" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); transition: var(--jmsync-transition);">
                     <Link :href="`/blog/${rel.slug}`" style="display: block;">
                         <div style="aspect-ratio: 16/9; overflow: hidden; background: rgba(77,216,227,0.05);">
@@ -87,3 +87,27 @@ const props = defineProps({
 
     </section>
 </template>
+
+<style scoped>
+.blog-detail-section {
+    padding: 80px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.related-posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+@media (max-width: 768px) {
+    .blog-detail-section {
+        padding: 48px 20px;
+    }
+    .related-posts-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+}
+</style>

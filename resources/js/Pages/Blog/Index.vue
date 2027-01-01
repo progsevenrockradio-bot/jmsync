@@ -16,9 +16,9 @@ const props = defineProps({
         </div>
     </div>
 
-    <section class="blog-list-section" style="padding: 80px 40px; max-width: 1200px; margin: 0 auto;">
-        
-        <div style="display: grid; grid-template-columns: 3fr 1fr; gap: 60px;">
+    <section class="blog-list-section">
+
+        <div class="blog-list-grid">
             
             <!-- Left: Posts List -->
             <div>
@@ -91,3 +91,27 @@ const props = defineProps({
 
     </section>
 </template>
+
+<style scoped>
+.blog-list-section {
+    padding: 80px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.blog-list-grid {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 60px;
+}
+
+@media (max-width: 768px) {
+    .blog-list-section {
+        padding: 48px 20px;
+    }
+    .blog-list-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+</style>

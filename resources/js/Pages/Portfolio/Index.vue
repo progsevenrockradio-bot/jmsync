@@ -26,7 +26,7 @@ const filteredProjects = computed(() => {
         </div>
     </div>
 
-    <section class="portfolio-list-section" style="padding: 80px 40px; max-width: 1200px; margin: 0 auto;">
+    <section class="portfolio-list-section" style="padding: 80px 24px; max-width: 1200px; margin: 0 auto;">
         
         <!-- Filter bar -->
         <div class="portfolio-filters" style="display: flex; gap: 16px; justify-content: center; margin-bottom: 48px; flex-wrap: wrap;">
@@ -49,7 +49,7 @@ const filteredProjects = computed(() => {
         </div>
 
         <!-- Project Grid -->
-        <div class="portfolio-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 30px;">
+        <div class="portfolio-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 30px;">
             <div
                 v-for="project in filteredProjects"
                 :key="project.id"

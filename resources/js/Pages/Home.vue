@@ -37,33 +37,6 @@ const heroWords = ['trusted', 'trusted'];
                     Somos una agencia creativa que ofrece una amplia gama de servicios para ayudar a empresas y organizaciones con sus necesidades creativas y de marketing.
                 </p>
             </div>
-
-            <!-- Right: Rating card -->
-            <div class="hero-right">
-                <div class="hero-rating">
-                    <span class="hero-rating-platform">fiverr. ⭐ 5.0</span>
-                    <div class="hero-rating-card">
-                        <strong>Cliente Satisfecho</strong>
-                        <p>Una agencia creativa que proporciona una amplia gama de servicios para ayudar a empresas y organizaciones.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ====================== CLIENTS STRIP ====================== -->
-    <section class="clients-section">
-        <div class="clients-inner">
-            <div class="clients-track">
-                <span class="client-logo">Vanalaya</span>
-                <span class="client-logo">FastCompany</span>
-                <span class="client-logo">Marketo</span>
-                <span class="client-logo">Folgers.</span>
-                <span class="client-logo">XBOX</span>
-                <span class="client-logo">Vanalaya</span>
-                <span class="client-logo">FastCompany</span>
-                <span class="client-logo">Marketo</span>
-            </div>
         </div>
     </section>
 
@@ -270,8 +243,8 @@ const heroWords = ['trusted', 'trusted'];
 
 .hero-inner {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 40px;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
     max-width: 1400px;
     margin: 0 auto;
     padding: 120px 40px 80px;
@@ -331,69 +304,6 @@ const heroWords = ['trusted', 'trusted'];
     max-width: 320px;
     margin: 0 auto;
 }
-
-.hero-rating {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.hero-rating-platform {
-    font-size: 0.85rem;
-    color: rgba(255,255,255,0.7);
-}
-
-.hero-rating-card {
-    border: 1px solid rgba(255,255,255,0.15);
-    padding: 20px;
-    background: rgba(255,255,255,0.03);
-}
-
-.hero-rating-card strong {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 0.95rem;
-    color: #fff;
-}
-
-.hero-rating-card p {
-    font-size: 0.8rem;
-    color: rgba(255,255,255,0.6);
-    line-height: 1.6;
-}
-
-/* ===== CLIENTS ===== */
-.clients-section {
-    background: var(--jmsync-bg-2);
-    padding: 48px 0;
-    overflow: hidden;
-}
-
-.clients-inner { overflow: hidden; }
-
-.clients-track {
-    display: flex;
-    gap: 80px;
-    animation: scrollClients 20s linear infinite;
-    white-space: nowrap;
-}
-
-@keyframes scrollClients {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-}
-
-.client-logo {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: rgba(255,255,255,0.4);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    transition: color 0.3s;
-    flex-shrink: 0;
-}
-
-.client-logo:hover { color: rgba(255,255,255,0.8); }
 
 /* ===== POWER/ABOUT ===== */
 .power-section {
@@ -687,7 +597,6 @@ const heroWords = ['trusted', 'trusted'];
     .hero-inner {
         grid-template-columns: 1fr 1fr;
     }
-    .hero-right { display: none; }
     .portfolio-grid,
     .blog-grid { grid-template-columns: repeat(2, 1fr); }
     .service-item { grid-template-columns: 1fr; gap: 40px; }

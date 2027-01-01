@@ -67,7 +67,7 @@ function subscribe() {
                 </div>
 
                 <!-- Col 4: Newsletter -->
-                <div class="footer_col" v-if="site?.footer?.show_newsletter !== false">
+                <div class="footer_col" v-if="site?.footer?.show_newsletter === true">
                     <h3 class="footer_newsletter_title">Suscríbete a Nuestro</h3>
                     <p class="footer_newsletter_subtitle">NEWSLETTER</p>
                     <form class="footer_newsletter_form" @submit.prevent="subscribe">

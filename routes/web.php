@@ -24,4 +24,6 @@ Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{post:slug}', [BlogController::class, 'show'])->name('blog.show');
 
 Route::get('/contacto', [ContactController::class, 'index'])->name('contact');
-Route::post('/contacto', [ContactController::class, 'send'])->name('contact.send');
+Route::post('/contacto', [ContactController::class, 'send'])
+    ->middleware('throttle:contact')
+    ->name('contact.send');

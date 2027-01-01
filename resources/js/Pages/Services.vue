@@ -12,8 +12,8 @@ import { Head } from '@inertiajs/vue3';
         </div>
     </div>
 
-    <section class="services-detail-section" style="padding: 100px 40px; max-width: 1200px; margin: 0 auto;">
-        <div class="services-detail-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px;">
+    <section class="services-detail-section" style="padding: 100px 24px; max-width: 1200px; margin: 0 auto;">
+        <div class="services-detail-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 32px;">
             
             <!-- Service 1 -->
             <div class="service-detail-card" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); padding: 40px; transition: var(--jmsync-transition);">

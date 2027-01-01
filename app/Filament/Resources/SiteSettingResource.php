@@ -13,10 +13,9 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Get;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Actions\EditAction;
-use Filament\Tables\Actions\BulkActionGroup;
-use Filament\Tables\Actions\DeleteBulkAction;
 
 class SiteSettingResource extends Resource
 {
@@ -35,10 +34,13 @@ class SiteSettingResource extends Resource
         return $form
             ->schema([
                 TextInput::make('key')
+                    ->label('Clave')
                     ->required()
-                    ->disabled()
+                    ->unique(ignoreRecord: true)
+                    ->disabled(fn (?SiteSetting $record): bool => $record !== null)
                     ->maxLength(255),
                 Select::make('group')
+                    ->label('Grupo')
                     ->options([
                         'general' => 'General',
                         'header'  => 'Cabecera / Header',
@@ -47,15 +49,30 @@ class SiteSettingResource extends Resource
                     ])
                     ->required(),
                 Select::make('type')
+                    ->label('Tipo')
                     ->options([
                         'text' => 'Texto Corto',
                         'textarea' => 'Texto Largo / HTML',
                         'boolean' => 'Sí/No (Booleano)',
                     ])
+                    ->live()
                     ->required(),
+                Select::make('value')
+                    ->label('Valor (Booleano)')
+                    ->options([
+                        '1' => 'Sí (Activo)',
+                        '0' => 'No (Oculto)',
+                    ])
+                    ->formatStateUsing(fn ($state): string => SiteSetting::toBoolean($state) ? '1' : '0')
+                    ->visible(fn (Get $get): bool => $get('type') === 'boolean')
+                    ->dehydrated(fn (Get $get): bool => $get('type') === 'boolean')
+                    ->required(fn (Get $get): bool => $get('type') === 'boolean'),
                 Textarea::make('value')
+                    ->label('Valor')
                     ->columnSpanFull()
-                    ->rows(5),
+                    ->rows(5)
+                    ->visible(fn (Get $get): bool => $get('type') !== 'boolean')
+                    ->dehydrated(fn (Get $get): bool => $get('type') !== 'boolean'),
             ]);
     }
 
@@ -86,11 +103,17 @@ class SiteSettingResource extends Resource
             ->actions([
                 EditAction::make(),
             ])
-            ->bulkActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
-            ]);
+            ->bulkActions([]);
+    }
+
+    public static function canDelete(\Illuminate\Database\Eloquent\Model $record): bool
+    {
+        return false;
+    }
+
+    public static function canDeleteAny(): bool
+    {
+        return false;
     }
 
     public static function getRelations(): array

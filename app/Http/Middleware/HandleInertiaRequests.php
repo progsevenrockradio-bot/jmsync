@@ -81,6 +81,12 @@ class HandleInertiaRequests extends Middleware
             $db = [];
         }
 
+        $normalizeString = static function (mixed $value): ?string {
+            $trimmed = trim((string) ($value ?? ''));
+
+            return $trimmed !== '' ? $trimmed : null;
+        };
+
         return [
             'name'         => $db['site_name']    ?? $cfg['site_name'],
             'tagline'      => $db['site_tagline']  ?? $cfg['site_tagline'],
@@ -88,18 +94,18 @@ class HandleInertiaRequests extends Middleware
             'logo_footer'  => $db['site_logo_footer'] ?? $cfg['site_logo_footer'],
             'header'       => [
                 'style'        => $db['header_style']        ?? $cfg['header']['style'],
-                'show_top_bar' => $db['header_show_top_bar'] ?? $cfg['header']['show_top_bar'],
+                'show_top_bar' => SiteSetting::toBoolean($db['header_show_top_bar'] ?? $cfg['header']['show_top_bar'], true),
                 'top_info'     => $db['header_top_info']     ?? $cfg['header']['top_info'],
-                'show_search'  => $db['header_show_search']  ?? $cfg['header']['show_search'],
+                'show_search'  => SiteSetting::toBoolean($db['header_show_search']  ?? $cfg['header']['show_search'], true),
             ],
             'footer'       => [
                 'type'             => $db['footer_type']             ?? $cfg['footer']['type'],
                 'tagline'          => $db['footer_tagline']          ?? $cfg['footer']['tagline'],
                 'copyright'        => $db['footer_copyright']        ?? $cfg['footer']['copyright'],
-                'address'          => $db['footer_address']          ?? $cfg['footer']['address'],
-                'email'            => $db['footer_email']            ?? $cfg['footer']['email'],
-                'phone'            => $db['footer_phone']            ?? $cfg['footer']['phone'],
-                'show_newsletter'  => $db['footer_show_newsletter']  ?? $cfg['footer']['show_newsletter'],
+                'address'          => $normalizeString($db['footer_address'] ?? $cfg['footer']['address']),
+                'email'            => $normalizeString($db['footer_email']   ?? $cfg['footer']['email']),
+                'phone'            => $normalizeString($db['footer_phone']   ?? $cfg['footer']['phone']),
+                'show_newsletter'  => SiteSetting::toBoolean($db['footer_show_newsletter'] ?? $cfg['footer']['show_newsletter'], false),
             ],
             'social'       => [
                 'facebook'  => $db['social_facebook']  ?? $cfg['social']['facebook'],

@@ -16,9 +16,9 @@ const props = defineProps({
         </div>
     </div>
 
-    <section class="project-detail-section" style="padding: 80px 40px; max-width: 1200px; margin: 0 auto;">
-        
-        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 60px; margin-bottom: 80px;">
+    <section class="project-detail-section">
+
+        <div class="project-detail-grid">
             
             <!-- Left: Image & Description -->
             <div>
@@ -78,7 +78,7 @@ const props = defineProps({
             <h3 style="font-size: 1.5rem; font-weight: 800; color: #fff; margin-bottom: 40px; text-transform: uppercase; letter-spacing: 0.05em;">
                 Proyectos <span class="text-outline">Relacionados</span>
             </h3>
-            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+            <div class="related-projects-grid">
                 <div v-for="rel in relatedProjects" :key="rel.id" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); transition: var(--jmsync-transition);">
                     <Link :href="`/portfolio/${rel.slug}`" style="display: block;">
                         <div style="aspect-ratio: 4/3; overflow: hidden; background: rgba(77,216,227,0.05);">
@@ -99,3 +99,35 @@ const props = defineProps({
 
     </section>
 </template>
+
+<style scoped>
+.project-detail-section {
+    padding: 80px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.project-detail-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 60px;
+    margin-bottom: 80px;
+}
+
+.related-projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+@media (max-width: 768px) {
+    .project-detail-section {
+        padding: 48px 20px;
+    }
+    .project-detail-grid,
+    .related-projects-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+}
+</style>
