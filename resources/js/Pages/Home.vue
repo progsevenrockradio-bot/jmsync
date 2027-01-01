@@ -1,5 +1,6 @@
 <script setup>
 import { Head, Link } from '@inertiajs/vue3';
+import ServiceIllustration from '@/Components/ServiceIllustration.vue';
 
 const props = defineProps({
     featuredProjects: Array,
@@ -106,7 +107,9 @@ const props = defineProps({
                         <p class="service-desc">{{ svc.desc }}</p>
                     </div>
                     <div class="service-right">
-                        <div :class="['service-visual', idx === 0 ? 'service-visual--gold' : (idx === 2 ? 'service-visual--blue' : '')]"></div>
+                        <div :class="['service-visual', idx === 0 ? 'service-visual--gold' : (idx === 2 ? 'service-visual--blue' : '')]">
+                            <ServiceIllustration :kind="idx === 0 ? 'support' : idx === 1 ? 'web' : 'automation'" />
+                        </div>
                     </div>
                 </div>
             </div>
