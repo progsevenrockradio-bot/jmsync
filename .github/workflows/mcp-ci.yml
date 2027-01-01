@@ -21,7 +21,11 @@ jobs:
         run: |
           php artisan serve --host=127.0.0.1 --port=8000 >/tmp/jmsync-laravel.log 2>&1 &
           SERVER_PID=$!; trap 'kill $SERVER_PID || true' EXIT
-          curl --fail --silent http://127.0.0.1:8000/up
+          for i in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8000/up >/tmp/up.json; then break; fi
+            sleep 1
+          done
+          test -s /tmp/up.json
           curl --fail --silent http://127.0.0.1:8000/.well-known/oauth-authorization-server
           UNAUTH=$(curl --silent --include -X POST http://127.0.0.1:8000/mcp -H 'Content-Type: application/json' --data '{"jsonrpc":"2.0","id":1,"method":"tools/list"}')
           echo "$UNAUTH" | grep -q '401' && echo "$UNAUTH" | grep -q 'WWW-Authenticate'
