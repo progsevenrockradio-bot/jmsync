@@ -63,9 +63,10 @@ class SiteSetting extends Model
             'footer_tagline'         => ['Soluciones digitales a medida en diseño, desarrollo web y estrategia digital bajo la marca JMSync.', 'text', 'footer'],
             'footer_copyright'       => ['&copy; ' . date('Y') . ' JMSync. Todos los derechos reservados.', 'text', 'footer'],
             'footer_address'         => ['Elche/Alicante', 'text', 'footer'],
-            'footer_email'           => ['contacto@jmsync.es', 'text', 'footer'],
-            'footer_phone'           => ['', 'text', 'footer'],
-            'footer_show_newsletter' => ['0', 'boolean', 'footer'],
+            'footer_email'                   => ['contacto@jmsync.es', 'text', 'footer'],
+            'footer_phone'                   => ['', 'text', 'footer'],
+            'footer_show_newsletter'         => ['0', 'boolean', 'footer'],
+            'seo_google_site_verification'   => ['', 'text', 'general'],
         ];
     }
 

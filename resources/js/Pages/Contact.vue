@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { Head, useForm, usePage } from '@inertiajs/vue3';
+import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
 
 const page = usePage();
 
@@ -149,57 +149,91 @@ function submit() {
                         </div>
 
                         <div>
+                            <label for="contact-name" class="contact-label">Nombre completo *</label>
                             <input
+                                id="contact-name"
                                 v-model="form.name"
                                 type="text"
-                                placeholder="Nombre completo *"
+                                name="name"
+                                autocomplete="name"
+                                placeholder="Tu nombre y apellidos"
                                 required
+                                :aria-invalid="Boolean(form.errors.name)"
+                                :aria-describedby="form.errors.name ? 'contact-name-error' : undefined"
                                 class="contact-input"
                             />
-                            <span v-if="form.errors.name" class="contact-error">{{ form.errors.name }}</span>
+                            <span v-if="form.errors.name" id="contact-name-error" role="alert" class="contact-error">{{ form.errors.name }}</span>
                         </div>
 
                         <div>
+                            <label for="contact-email" class="contact-label">Correo electrónico *</label>
                             <input
+                                id="contact-email"
                                 v-model="form.email"
                                 type="email"
-                                placeholder="Email *"
+                                name="email"
+                                autocomplete="email"
+                                placeholder="tu@correo.es"
                                 required
+                                :aria-invalid="Boolean(form.errors.email)"
+                                :aria-describedby="form.errors.email ? 'contact-email-error' : undefined"
                                 class="contact-input"
                             />
-                            <span v-if="form.errors.email" class="contact-error">{{ form.errors.email }}</span>
+                            <span v-if="form.errors.email" id="contact-email-error" role="alert" class="contact-error">{{ form.errors.email }}</span>
                         </div>
 
                         <div>
+                            <label for="contact-phone" class="contact-label">Teléfono (opcional)</label>
                             <input
+                                id="contact-phone"
                                 v-model="form.phone"
-                                type="text"
-                                placeholder="Teléfono"
+                                type="tel"
+                                name="phone"
+                                autocomplete="tel"
+                                placeholder="+34 ..."
+                                :aria-invalid="Boolean(form.errors.phone)"
+                                :aria-describedby="form.errors.phone ? 'contact-phone-error' : undefined"
                                 class="contact-input"
                             />
-                            <span v-if="form.errors.phone" class="contact-error">{{ form.errors.phone }}</span>
+                            <span v-if="form.errors.phone" id="contact-phone-error" role="alert" class="contact-error">{{ form.errors.phone }}</span>
                         </div>
 
                         <div>
+                            <label for="contact-subject" class="contact-label">Asunto (opcional)</label>
                             <input
+                                id="contact-subject"
                                 v-model="form.subject"
                                 type="text"
-                                placeholder="Asunto"
+                                name="subject"
+                                autocomplete="off"
+                                placeholder="Motivo de la consulta"
+                                :aria-invalid="Boolean(form.errors.subject)"
+                                :aria-describedby="form.errors.subject ? 'contact-subject-error' : undefined"
                                 class="contact-input"
                             />
-                            <span v-if="form.errors.subject" class="contact-error">{{ form.errors.subject }}</span>
+                            <span v-if="form.errors.subject" id="contact-subject-error" role="alert" class="contact-error">{{ form.errors.subject }}</span>
                         </div>
 
                         <div>
+                            <label for="contact-message" class="contact-label">Mensaje *</label>
                             <textarea
+                                id="contact-message"
                                 v-model="form.message"
-                                placeholder="Mensaje *"
+                                name="message"
+                                placeholder="Cuéntanos brevemente tu proyecto o consulta"
                                 required
                                 rows="5"
+                                :aria-invalid="Boolean(form.errors.message)"
+                                :aria-describedby="form.errors.message ? 'contact-message-error' : undefined"
                                 class="contact-input contact-textarea"
                             ></textarea>
-                            <span v-if="form.errors.message" class="contact-error">{{ form.errors.message }}</span>
+                            <span v-if="form.errors.message" id="contact-message-error" role="alert" class="contact-error">{{ form.errors.message }}</span>
                         </div>
+
+                        <p class="contact-privacy-note">
+                            Al enviar este formulario aceptas el tratamiento de tus datos exclusivamente para responder a tu consulta conforme a nuestra
+                            <Link href="/politica-privacidad" class="contact-privacy-link">Política de Privacidad</Link>.
+                        </p>
 
                         <button
                             type="submit"
@@ -244,7 +278,7 @@ function submit() {
 
 .contact-intro {
     font-size: 0.95rem;
-    color: rgba(255,255,255,0.6);
+    color: #cbd5e1;
     line-height: 1.8;
     margin-bottom: 48px;
 }
@@ -274,9 +308,29 @@ function submit() {
 }
 
 .contact-info-value {
-    color: rgba(255,255,255,0.6);
+    color: #cbd5e1;
     font-size: 0.9rem;
     word-break: break-word;
+}
+
+.contact-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-bottom: 8px;
+}
+
+.contact-privacy-note {
+    font-size: 0.8rem;
+    color: #cbd5e1;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.contact-privacy-link {
+    color: #4dd8e3;
+    text-decoration: underline;
 }
 
 .contact-form-card {
@@ -344,9 +398,9 @@ function submit() {
 }
 
 .contact-error {
-    color: #ff4500;
-    font-size: 0.75rem;
-    margin-top: 4px;
+    color: #ff8a65;
+    font-size: 0.8rem;
+    margin-top: 6px;
     display: block;
 }
 

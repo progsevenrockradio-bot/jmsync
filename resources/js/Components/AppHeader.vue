@@ -79,9 +79,11 @@ function isActive(href) {
                 <!-- Mobile burger button -->
                 <button
                     class="responsive_nav resp_mid_nav cmsmasters_theme_icon_resp_nav"
-                    style="display:none;background:none;border:none;cursor:pointer;padding:8px;color:#fff;"
+                    style="display:none;background:none;border:none;cursor:pointer;padding:10px;color:#fff;min-width:44px;min-height:44px;"
                     @click="mobileOpen = !mobileOpen"
-                    aria-label="Menu"
+                    :aria-expanded="mobileOpen"
+                    aria-controls="mobile-nav"
+                    aria-label="Abrir menú de navegación"
                 >
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <line x1="3" y1="6" x2="21" y2="6"/>
@@ -95,6 +97,7 @@ function isActive(href) {
         <!-- Mobile nav overlay -->
         <transition name="slide-down">
             <div
+                id="mobile-nav"
                 v-if="mobileOpen"
                 style="background:rgba(13,14,18,0.98);padding:20px 24px;border-top:1px solid rgba(255,255,255,0.08);"
             >

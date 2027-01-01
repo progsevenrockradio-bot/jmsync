@@ -4,10 +4,8 @@ import { Head, Link } from '@inertiajs/vue3';
 const props = defineProps({
     featuredProjects: Array,
     latestPosts: Array,
+    homeContent: Object,
 });
-
-// Animated hero words
-const heroWords = ['trusted', 'trusted'];
 </script>
 
 <template>
@@ -24,7 +22,7 @@ const heroWords = ['trusted', 'trusted'];
                     <span class="hero-word-3">partner</span>
                 </h1>
                 <Link href="/contacto" class="btn-jmsync hero-cta">
-                    RESERVA UNA CONSULTA GRATUITA
+                    {{ homeContent?.cta_primary_label || 'RESERVA UNA CONSULTA GRATUITA' }}
                 </Link>
             </div>
 
@@ -34,7 +32,7 @@ const heroWords = ['trusted', 'trusted'];
                     <div class="hero-blob"></div>
                 </div>
                 <p class="hero-desc">
-                    Somos una agencia creativa que ofrece una amplia gama de servicios para ayudar a empresas y organizaciones con sus necesidades creativas y de marketing.
+                    {{ homeContent?.hero_subtitle || 'Somos una agencia creativa que ofrece una amplia gama de servicios para ayudar a empresas y organizaciones con sus necesidades creativas y de marketing.' }}
                 </p>
             </div>
         </div>
@@ -51,7 +49,7 @@ const heroWords = ['trusted', 'trusted'];
             </div>
             <div class="power-content">
                 <p class="power-desc">
-                    Somos una agencia creativa que proporciona una amplia gama de servicios para ayudar a empresas y organizaciones con sus necesidades creativas y de marketing. Las agencias creativas a menudo emplean un equipo de expertos en varios campos creativos, como diseño, publicidad, redacción, desarrollo web, marketing en redes sociales y branding.
+                    {{ homeContent?.about_body || 'Somos una agencia creativa que proporciona una amplia gama de servicios para ayudar a empresas y organizaciones con sus necesidades creativas y de marketing. Las agencias creativas a menudo emplean un equipo de expertos en varios campos creativos, como diseño, publicidad, redacción, desarrollo web, marketing en redes sociales y branding.' }}
                 </p>
                 <Link href="/servicios" class="btn-jmsync">
                     MÁS SOBRE NOSOTROS
@@ -156,6 +154,8 @@ const heroWords = ['trusted', 'trusted'];
                                 v-if="project.featured_image"
                                 :src="project.featured_image"
                                 :alt="project.title"
+                                loading="lazy"
+                                decoding="async"
                                 class="portfolio-card-img"
                             />
                             <div v-else class="portfolio-card-placeholder"></div>
@@ -192,6 +192,8 @@ const heroWords = ['trusted', 'trusted'];
                                 v-if="post.featured_image"
                                 :src="post.featured_image"
                                 :alt="post.title"
+                                loading="lazy"
+                                decoding="async"
                                 class="blog-card-img"
                             />
                             <div v-else class="blog-card-placeholder"></div>

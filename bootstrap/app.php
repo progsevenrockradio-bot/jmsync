@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->web(prepend: [\App\Http\Middleware\CanonicalRedirectMiddleware::class]);
         $middleware->web(append: [\App\Http\Middleware\HandleInertiaRequests::class]);
         $middleware->alias([
             'ability' => \App\Http\Middleware\EnsureTokenHasAbility::class,
@@ -24,5 +25,14 @@ return Application::configure(basePath: dirname(__DIR__))
         $exceptions->shouldRenderJsonWhen(fn (Request $request) => $request->is('api/*'));
         $exceptions->render(function (AuthenticationException $e, Request $request) {
             if ($request->is('api/*')) return response()->json(['message' => 'Unauthenticated.'], 401);
+        });
+        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\NotFoundHttpException $e, Request $request) {
+            if ($request->is('api/*') || $request->is('admin*')) {
+                return null;
+            }
+
+            return \Inertia\Inertia::render('Error/404')
+                ->toResponse($request)
+                ->setStatusCode(404);
         });
     })->create();

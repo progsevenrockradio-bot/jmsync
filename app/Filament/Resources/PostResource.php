@@ -102,6 +102,34 @@ class PostResource extends Resource
                                     ->image()
                                     ->directory('blog'),
                             ]),
+
+                        Card::make('SEO y Redes Sociales')
+                            ->schema([
+                                Toggle::make('meta.is_indexable')
+                                    ->label('Indexable en buscadores')
+                                    ->default(true),
+                                TextInput::make('meta.meta_title')
+                                    ->label('Meta Title')
+                                    ->maxLength(160),
+                                Textarea::make('meta.meta_description')
+                                    ->label('Meta Description')
+                                    ->rows(3)
+                                    ->maxLength(320),
+                                TextInput::make('meta.og_title')
+                                    ->label('Título Open Graph')
+                                    ->maxLength(160),
+                                Textarea::make('meta.og_description')
+                                    ->label('Descripción Open Graph')
+                                    ->rows(2)
+                                    ->maxLength(320),
+                                FileUpload::make('meta.og_image')
+                                    ->label('Imagen Open Graph')
+                                    ->image()
+                                    ->directory('seo'),
+                                TextInput::make('meta.canonical_url')
+                                    ->label('Canonical URL (opcional)')
+                                    ->url(),
+                            ]),
                     ])->columnSpan(1),
             ])->columns(3);
     }

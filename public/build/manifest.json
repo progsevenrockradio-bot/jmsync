@@ -1,6 +1,6 @@
 {
   "resources/css/app.css": {
-    "file": "assets/app-__q_GVJ7.css",
+    "file": "assets/app-CH99_IMk.css",
     "name": "app",
     "names": [
       "app.css"
@@ -9,7 +9,7 @@
     "isEntry": true
   },
   "resources/js/Pages/Blog/Index.vue": {
-    "file": "assets/Index-Dsh-Yht5.js",
+    "file": "assets/Index-C-mQ0RjJ.js",
     "name": "Index",
     "src": "resources/js/Pages/Blog/Index.vue",
     "isDynamicEntry": true,
@@ -21,7 +21,7 @@
     ]
   },
   "resources/js/Pages/Blog/Show.vue": {
-    "file": "assets/Show-DLayTmf-.js",
+    "file": "assets/Show-Bp6pPUnD.js",
     "name": "Show",
     "src": "resources/js/Pages/Blog/Show.vue",
     "isDynamicEntry": true,
@@ -33,7 +33,7 @@
     ]
   },
   "resources/js/Pages/Contact.vue": {
-    "file": "assets/Contact-CLUmVwza.js",
+    "file": "assets/Contact-DIdKHNya.js",
     "name": "Contact",
     "src": "resources/js/Pages/Contact.vue",
     "isDynamicEntry": true,
@@ -41,11 +41,11 @@
       "resources/js/app.js"
     ],
     "css": [
-      "assets/Contact-1GVrr-vY.css"
+      "assets/Contact-DYcTwuT-.css"
     ]
   },
   "resources/js/Pages/Error/404.vue": {
-    "file": "assets/404-DaGUuwek.js",
+    "file": "assets/404-h5ooz7sM.js",
     "name": "404",
     "src": "resources/js/Pages/Error/404.vue",
     "isDynamicEntry": true,
@@ -54,7 +54,7 @@
     ]
   },
   "resources/js/Pages/Home.vue": {
-    "file": "assets/Home-DzkN8DKs.js",
+    "file": "assets/Home-9E9J1WWu.js",
     "name": "Home",
     "src": "resources/js/Pages/Home.vue",
     "isDynamicEntry": true,
@@ -62,11 +62,23 @@
       "resources/js/app.js"
     ],
     "css": [
-      "assets/Home-BJUXfHAk.css"
+      "assets/Home-UjOE-cVb.css"
+    ]
+  },
+  "resources/js/Pages/Page.vue": {
+    "file": "assets/Page-DLm2McBe.js",
+    "name": "Page",
+    "src": "resources/js/Pages/Page.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ],
+    "css": [
+      "assets/Page-Duu3niRE.css"
     ]
   },
   "resources/js/Pages/Portfolio/Index.vue": {
-    "file": "assets/Index-B95vz6b3.js",
+    "file": "assets/Index-Bx59eJ5P.js",
     "name": "Index",
     "src": "resources/js/Pages/Portfolio/Index.vue",
     "isDynamicEntry": true,
@@ -75,7 +87,7 @@
     ]
   },
   "resources/js/Pages/Portfolio/Show.vue": {
-    "file": "assets/Show-BtoXH6EQ.js",
+    "file": "assets/Show-CP1zAekU.js",
     "name": "Show",
     "src": "resources/js/Pages/Portfolio/Show.vue",
     "isDynamicEntry": true,
@@ -87,7 +99,7 @@
     ]
   },
   "resources/js/Pages/Services.vue": {
-    "file": "assets/Services-BQE_dkEj.js",
+    "file": "assets/Services-DNTYvg4Z.js",
     "name": "Services",
     "src": "resources/js/Pages/Services.vue",
     "isDynamicEntry": true,
@@ -96,7 +108,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-Txc-4E_K.js",
+    "file": "assets/app-ZXP3vZdI.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -106,12 +118,13 @@
       "resources/js/Pages/Contact.vue",
       "resources/js/Pages/Error/404.vue",
       "resources/js/Pages/Home.vue",
+      "resources/js/Pages/Page.vue",
       "resources/js/Pages/Portfolio/Index.vue",
       "resources/js/Pages/Portfolio/Show.vue",
       "resources/js/Pages/Services.vue"
     ],
     "css": [
-      "assets/app-CtvHQqRH.css"
+      "assets/app-Qmg2k1AS.css"
     ]
   }
 }

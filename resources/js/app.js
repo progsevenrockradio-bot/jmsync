@@ -4,10 +4,6 @@ import { createInertiaApp } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import AppLayout from '@/Layouts/AppLayout.vue';
 
-// Theme scripts (jQuery-based)
-import $ from 'jquery';
-window.jQuery = window.$ = $;
-
 createInertiaApp({
     title: (title) => `${title} — JMSync`,
     resolve: (name) => {

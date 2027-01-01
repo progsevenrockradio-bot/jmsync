@@ -5,6 +5,10 @@
 
     RewriteEngine On
 
+    # Canonical HTTPS sin www (301 preservando ruta)
+    RewriteCond %{HTTP_HOST} ^www\.jmsync\.es$ [NC]
+    RewriteRule ^ https://jmsync.es%{REQUEST_URI} [L,R=301]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

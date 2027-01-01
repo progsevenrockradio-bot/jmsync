@@ -89,6 +89,11 @@ function subscribe() {
             <!-- Copyright bar -->
             <div class="footer_copyright copyright">
                 <span v-html="site?.footer?.copyright || '&copy; ' + new Date().getFullYear() + ' JMSync. Todos los derechos reservados.'" />
+                <nav aria-label="Enlaces legales" style="margin-top: 10px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                    <a href="/aviso-legal">Aviso Legal</a>
+                    <a href="/politica-privacidad">Política de Privacidad</a>
+                    <a href="/politica-cookies">Política de Cookies</a>
+                </nav>
             </div>
 
         </div>
