@@ -13,5 +13,5 @@ jobs:
       - run: cp .env.example .env && php artisan key:generate
       - run: touch database/database.sqlite && php artisan migrate --force
       - run: php artisan test
-      - run: npm exec --yes @modelcontextprotocol/inspector -- --cli http://127.0.0.1:8000/mcp --transport streamable-http --method tools/list
-        continue-on-error: true
+      - run: php artisan serve --host=127.0.0.1 --port=8000 >/tmp/jmsync-laravel.log 2>&1 &
+      - run: sleep 5 && npm exec --yes @modelcontextprotocol/inspector -- --cli http://127.0.0.1:8000/mcp --transport streamable-http --method tools/list
