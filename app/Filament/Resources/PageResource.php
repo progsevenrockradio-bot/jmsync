@@ -17,6 +17,7 @@ use Filament\Resources\Resource;
 use Filament\Tables\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Support\Str;
 
@@ -49,18 +50,19 @@ class PageResource extends Resource
                             ->label('Slug (URL)')
                             ->required()
                             ->unique(ignoreRecord: true)
-                            ->disabled(fn (?Page $record): bool => $record !== null && in_array($record->slug, ['home', 'servicios', 'portfolio', 'blog', 'contacto', 'aviso-legal', 'politica-privacidad', 'politica-cookies'], true))
+                            ->disabled(fn (?Page $record): bool => $record !== null && in_array($record->slug, ['home', 'servicios', 'portfolio', 'blog', 'contacto', 'aviso-legal', 'politica-privacidad', 'politica-cookies', 'home-en', 'services', 'portfolio-en', 'blog-en', 'contact', 'legal-notice', 'privacy-policy', 'cookies-policy'], true))
                             ->maxLength(255),
                         Select::make('locale')
                             ->label('Idioma')
                             ->options([
                                 'es' => 'Español (es)',
-                                'en' => 'English (en — Fase 2)',
+                                'en' => 'English (en)',
                             ])
                             ->default('es')
                             ->required(),
                         TextInput::make('translation_group')
-                            ->label('Grupo de traducción (Fase 2)')
+                            ->label('Grupo de traducción')
+                            ->helperText('Mismo identificador en ES y EN para enlazar traducciones (ej. home, services, legal-notice).')
                             ->maxLength(100),
                         Select::make('status')
                             ->label('Estado')
@@ -133,6 +135,15 @@ class PageResource extends Resource
                 TextColumn::make('slug')
                     ->label('Slug')
                     ->searchable(),
+                TextColumn::make('locale')
+                    ->label('Idioma')
+                    ->badge()
+                    ->color(fn (string $state): string => $state === 'en' ? 'info' : 'gray')
+                    ->sortable(),
+                TextColumn::make('translation_group')
+                    ->label('Grupo')
+                    ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('status')
                     ->label('Estado')
                     ->badge()
@@ -144,6 +155,14 @@ class PageResource extends Resource
                     ->label('Actualizado')
                     ->dateTime()
                     ->sortable(),
+            ])
+            ->filters([
+                SelectFilter::make('locale')
+                    ->label('Idioma')
+                    ->options([
+                        'es' => 'Español (es)',
+                        'en' => 'English (en)',
+                    ]),
             ])
             ->actions([
                 EditAction::make(),

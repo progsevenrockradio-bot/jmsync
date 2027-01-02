@@ -25,6 +25,7 @@ use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Actions\EditAction;
 use Filament\Tables\Actions\BulkActionGroup;
 use Filament\Tables\Actions\DeleteBulkAction;
+use Filament\Tables\Filters\SelectFilter;
 
 class ProjectResource extends Resource
 {
@@ -67,6 +68,18 @@ class ProjectResource extends Resource
                     ->schema([
                         Card::make()
                             ->schema([
+                                Select::make('locale')
+                                    ->label('Idioma')
+                                    ->options([
+                                        'es' => 'Español (es)',
+                                        'en' => 'English (en)',
+                                    ])
+                                    ->default('es')
+                                    ->required(),
+                                TextInput::make('translation_group')
+                                    ->label('Grupo de traducción')
+                                    ->helperText('Mismo identificador en ES y EN para enlazar el mismo proyecto.')
+                                    ->maxLength(100),
                                 Toggle::make('published')
                                     ->label('Publicado')
                                     ->default(true),
@@ -148,6 +161,11 @@ class ProjectResource extends Resource
                     ->label('Título')
                     ->searchable()
                     ->sortable(),
+                TextColumn::make('locale')
+                    ->label('Idioma')
+                    ->badge()
+                    ->color(fn (string $state): string => $state === 'en' ? 'info' : 'gray')
+                    ->sortable(),
                 TextColumn::make('category.name')
                     ->label('Categoría')
                     ->badge()
@@ -169,7 +187,12 @@ class ProjectResource extends Resource
                     ->sortable(),
             ])
             ->filters([
-                //
+                SelectFilter::make('locale')
+                    ->label('Idioma')
+                    ->options([
+                        'es' => 'Español (es)',
+                        'en' => 'English (en)',
+                    ]),
             ])
             ->actions([
                 EditAction::make(),

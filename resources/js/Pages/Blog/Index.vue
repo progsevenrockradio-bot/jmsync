@@ -1,11 +1,14 @@
 <script setup>
 import { Head, Link } from '@inertiajs/vue3';
+import { useLocale } from '@/composables/useLocale';
 
 const props = defineProps({
     posts: Object,
     categories: Array,
     pageContent: Object,
 });
+
+const { isEn, prefix } = useLocale();
 </script>
 
 <template>
@@ -13,9 +16,11 @@ const props = defineProps({
 
     <div class="cmsmasters_headline">
         <div class="cmsmasters_headline_inner">
-            <h1 class="cmsmasters_headline_title">{{ pageContent?.hero_title || 'Consejos y soluciones tecnológicas' }}</h1>
+            <h1 class="cmsmasters_headline_title">{{ pageContent?.hero_title || (isEn ? 'Technology tips and solutions' : 'Consejos y soluciones tecnológicas') }}</h1>
             <p style="color:#cbd5e1;margin-top:16px;max-width:760px;line-height:1.7;">
-                {{ pageContent?.hero_subtitle || 'Ideas prácticas para mantener tus equipos, cuidar tus datos y aprovechar mejor la tecnología, con explicaciones concretas y comprobables.' }}
+                {{ pageContent?.hero_subtitle || (isEn
+                    ? 'Practical ideas for maintaining your systems, protecting your data and getting more from technology, with clear, verifiable explanations.'
+                    : 'Ideas prácticas para mantener tus equipos, cuidar tus datos y aprovechar mejor la tecnología, con explicaciones concretas y comprobables.') }}
             </p>
         </div>
     </div>
@@ -27,7 +32,7 @@ const props = defineProps({
             <!-- Left: Posts List -->
             <div>
                 <div v-if="!posts.data?.length" style="text-align: center; color: rgba(255,255,255,0.5); padding: 80px 0;">
-                    No hay publicaciones disponibles en este momento.
+                    {{ isEn ? 'No posts are currently published in English.' : 'No hay publicaciones disponibles en este momento.' }}
                 </div>
                 <div v-else style="display: flex; flex-direction: column; gap: 60px;">
                     <article
@@ -36,7 +41,7 @@ const props = defineProps({
                         style="border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 60px;"
                     >
                         <div style="aspect-ratio: 16/9; overflow: hidden; background: rgba(77,216,227,0.05); margin-bottom: 30px; border: 1px solid rgba(255,255,255,0.08);">
-                            <Link :href="`/blog/${post.slug}`" style="display: block; width: 100%; height: 100%;">
+                            <Link :href="`${prefix}/blog/${post.slug}`" style="display: block; width: 100%; height: 100%;">
                                 <img
                                     v-if="post.featured_image"
                                     :src="post.featured_image"
@@ -51,7 +56,7 @@ const props = defineProps({
                         </span>
                         
                         <h2 style="font-size: 1.8rem; font-weight: 800; color: #fff; line-height: 1.3; margin: 0 0 16px;">
-                            <Link :href="`/blog/${post.slug}`" style="color: #fff; transition: color 0.2s;">
+                            <Link :href="`${prefix}/blog/${post.slug}`" style="color: #fff; transition: color 0.2s;">
                                 {{ post.title }}
                             </Link>
                         </h2>
@@ -61,15 +66,15 @@ const props = defineProps({
                         </p>
 
                         <div style="display: flex; gap: 20px; font-size: 0.8rem; color: rgba(255,255,255,0.4); align-items: center; margin-bottom: 24px;">
-                            <span>Por {{ post.author }}</span>
+                            <span>{{ isEn ? 'By' : 'Por' }} {{ post.author }}</span>
                             <span>•</span>
                             <span>{{ post.published_at }}</span>
                             <span>•</span>
-                            <span>{{ post.reading_time }} min lectura</span>
+                            <span>{{ post.reading_time }} {{ isEn ? 'min read' : 'min lectura' }}</span>
                         </div>
 
-                        <Link :href="`/blog/${post.slug}`" class="btn-jmsync btn-jmsync-accent">
-                            Leer Más
+                        <Link :href="`${prefix}/blog/${post.slug}`" class="btn-jmsync btn-jmsync-accent">
+                            {{ isEn ? 'Read More' : 'Leer Más' }}
                         </Link>
                     </article>
                 </div>
@@ -79,7 +84,7 @@ const props = defineProps({
             <div>
                 <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); padding: 32px; margin-bottom: 30px;">
                     <h3 style="font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 12px;">
-                        Categorías
+                        {{ isEn ? 'Categories' : 'Categorías' }}
                     </h3>
                     <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px;">
                         <li v-for="cat in categories" :key="cat.slug">

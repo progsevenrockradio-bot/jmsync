@@ -44,6 +44,11 @@ class Page extends Model
         return $query->published()->where('is_indexable', true);
     }
 
+    public function scopeLocale(Builder $query, string $locale = 'es'): Builder
+    {
+        return $query->where('locale', $locale);
+    }
+
     public function isPublished(): bool
     {
         return $this->status === 'published';
@@ -167,8 +172,10 @@ class Page extends Model
                 'status'            => 'published',
             ],
             [
-                'slug'             => 'aviso-legal',
-                'title'            => 'Aviso Legal',
+                'slug'              => 'aviso-legal',
+                'locale'            => 'es',
+                'translation_group' => 'legal-notice',
+                'title'             => 'Aviso Legal',
                 'hero_title'       => 'Aviso Legal',
                 'hero_subtitle'    => 'Información legal y condiciones de uso de JMSync.',
                 'body'             => 'Este sitio web pertenece a JMSync (Elche/Alicante, España). Correo de contacto: contacto@jmsync.es. El contenido completo será revisado y ampliado por la administración.',
@@ -178,8 +185,10 @@ class Page extends Model
                 'status'           => 'published',
             ],
             [
-                'slug'             => 'politica-privacidad',
-                'title'            => 'Política de Privacidad',
+                'slug'              => 'politica-privacidad',
+                'locale'            => 'es',
+                'translation_group' => 'privacy-policy',
+                'title'             => 'Política de Privacidad',
                 'hero_title'       => 'Política de Privacidad',
                 'hero_subtitle'    => 'Tratamiento de datos personales y derechos de los usuarios.',
                 'body'             => 'Los datos enviados a través del formulario de contacto de JMSync (nombre, correo electrónico, teléfono opcional, asunto y mensaje) se utilizan exclusivamente para atender tu solicitud de información. Responsable: JMSync (Elche/Alicante, contacto@jmsync.es). Puedes ejercer tus derechos de acceso, rectificación o supresión escribiendo a contacto@jmsync.es.',
@@ -189,8 +198,10 @@ class Page extends Model
                 'status'           => 'published',
             ],
             [
-                'slug'             => 'politica-cookies',
-                'title'            => 'Política de Cookies',
+                'slug'              => 'politica-cookies',
+                'locale'            => 'es',
+                'translation_group' => 'cookies-policy',
+                'title'             => 'Política de Cookies',
                 'hero_title'       => 'Política de Cookies',
                 'hero_subtitle'    => 'Información sobre las cookies técnicas necesarias en JMSync.',
                 'body'             => 'JMSync utiliza únicamente cookies técnicas estrictamente necesarias para el funcionamiento de la sesión y la seguridad CSRF de los formularios. No hay seguimiento publicitario activo sin consentimiento.',
@@ -198,6 +209,136 @@ class Page extends Model
                 'meta_description' => 'Información sobre el uso de cookies técnicas en JMSync.',
                 'is_indexable'     => false,
                 'status'           => 'published',
+            ],
+            // English pages
+            [
+                'slug'              => 'home-en',
+                'locale'            => 'en',
+                'translation_group' => 'home',
+                'title'             => 'Home',
+                'hero_title'        => 'IT solutions for your business',
+                'hero_subtitle'     => 'IT support, web development and systems integration for SMEs and professionals in Elche and Alicante. I help keep your systems and applications running smoothly and simplify processes.',
+                'meta_title'        => 'IT Support and Web Development in Elche & Alicante | JMSync',
+                'meta_description'  => 'IT support, networks, web development and systems integration for SMEs and professionals in Elche, Alicante and remotely. Request a quote.',
+                'is_indexable'      => true,
+                'status'            => 'published',
+                'content_blocks'    => [
+                    'cta_primary_label'   => 'Request a quote',
+                    'cta_secondary_label' => 'View services',
+                    'trust_block'         => 'Over 25 years of experience in technology, covering IT support, systems, networks, business technical assistance and software/web development. On-site support in Elche and Alicante and remote assistance depending on the project.',
+                    'about_heading'       => 'About me',
+                    'about_body'          => 'I am José Manuel Font Acuña. I work with SMEs and professionals to solve IT needs and turn repetitive tasks into more efficient workflows. My background combines user support, hardware maintenance, networks, systems, technical management and web development. I assess each requirement, propose a proportionate solution and verify its operation.',
+                    'show_accreditation'  => '0',
+                    'accreditation_text'  => 'Partial accreditation of nine competency standards in Computing and Communications. Not equivalent to a full vocational diploma.',
+                    'service_1_title'     => 'IT support & systems',
+                    'service_1_desc'      => 'Equipment maintenance, incident resolution and network configuration.',
+                    'service_2_title'     => 'Web development & e-commerce',
+                    'service_2_desc'      => 'Design, development and maintenance of websites and WooCommerce stores.',
+                    'service_3_title'     => 'Integration & automation',
+                    'service_3_desc'      => 'Connecting applications, automating tasks and improving digital workflows.',
+                    'process_1_title'     => 'Diagnosis',
+                    'process_1_desc'      => 'Understand the need, environment and objectives.',
+                    'process_2_title'     => 'Proposal',
+                    'process_2_desc'      => 'Define scope, priorities and budget.',
+                    'process_3_title'     => 'Implementation',
+                    'process_3_desc'      => 'Carry out the agreed work and verify operation.',
+                    'process_4_title'     => 'Follow-up',
+                    'process_4_desc'      => 'Document changes and agree on maintenance if needed.',
+                    'cta_bottom_title'    => 'Ready to improve your processes and systems?',
+                    'cta_bottom_desc'     => 'Tell me what you need and we will define a proportionate, verifiable solution.',
+                    'cta_bottom_label'    => 'Request a quote',
+                ],
+            ],
+            [
+                'slug'              => 'services',
+                'locale'            => 'en',
+                'translation_group' => 'services',
+                'title'             => 'Services',
+                'hero_title'        => 'Technology services for businesses and professionals',
+                'hero_subtitle'     => 'Technical support, equipment maintenance, networks, backups, web development and automation for SMEs and professionals.',
+                'meta_title'        => 'IT Support, Networks and Automation Services | JMSync',
+                'meta_description'  => 'Technical support, equipment maintenance, networks, backups, web development and automation for SMEs and professionals.',
+                'is_indexable'      => true,
+                'status'            => 'published',
+                'content_blocks'    => [
+                    'cta_label' => 'Tell me what you need',
+                    'cta_note'  => 'Tailored quote based on scope.',
+                ],
+            ],
+            [
+                'slug'              => 'portfolio-en',
+                'locale'            => 'en',
+                'translation_group' => 'portfolio',
+                'title'             => 'Projects',
+                'hero_title'        => 'Projects and technology solutions',
+                'hero_subtitle'     => 'A selection of projects showing how technology is applied to real needs. Each case explains the objective, the work carried out and the verified result.',
+                'meta_title'        => 'Technology Projects and Web Development | JMSync',
+                'meta_description'  => 'Explore real examples of web development, content management, systems integration and IT solutions by JMSync.',
+                'is_indexable'      => true,
+                'status'            => 'published',
+            ],
+            [
+                'slug'              => 'blog-en',
+                'locale'            => 'en',
+                'translation_group' => 'blog',
+                'title'             => 'Blog',
+                'hero_title'        => 'Technology tips and solutions',
+                'hero_subtitle'     => 'Practical ideas for maintaining your systems, protecting your data and getting more from technology, with clear, verifiable explanations.',
+                'meta_title'        => 'IT, Web and Automation Tips | JMSync',
+                'meta_description'  => 'Practical guides on IT support, maintenance, web development, systems integration and automation for small businesses.',
+                'is_indexable'      => true,
+                'status'            => 'published',
+            ],
+            [
+                'slug'              => 'contact',
+                'locale'            => 'en',
+                'translation_group' => 'contact',
+                'title'             => 'Contact',
+                'hero_title'        => "Let's talk about your project",
+                'hero_subtitle'     => 'Tell me what you need to solve and how you currently work. I will review your enquiry to define the scope and propose a suitable solution.',
+                'meta_title'        => 'Contact & IT Services Quote in Elche | JMSync',
+                'meta_description'  => 'Contact JMSync to request information or a quote for IT support, networks, web development and automation.',
+                'is_indexable'      => true,
+                'status'            => 'published',
+            ],
+            [
+                'slug'              => 'legal-notice',
+                'locale'            => 'en',
+                'translation_group' => 'legal-notice',
+                'title'             => 'Legal Notice',
+                'hero_title'        => 'Legal Notice',
+                'hero_subtitle'     => 'Legal information and terms of use for JMSync.',
+                'body'              => 'This website belongs to JMSync (Elche/Alicante, Spain). Contact email: contacto@jmsync.es. Full legal details are maintained by the site administration.',
+                'meta_title'        => 'Legal Notice — JMSync',
+                'meta_description'  => 'Legal notice and general terms of use for the JMSync website.',
+                'is_indexable'      => false,
+                'status'            => 'published',
+            ],
+            [
+                'slug'              => 'privacy-policy',
+                'locale'            => 'en',
+                'translation_group' => 'privacy-policy',
+                'title'             => 'Privacy Policy',
+                'hero_title'        => 'Privacy Policy',
+                'hero_subtitle'     => 'Personal data processing and user rights.',
+                'body'              => 'Data submitted through the JMSync contact form (name, email address, optional phone number, subject and message) is used exclusively to respond to your enquiry. Data controller: JMSync (Elche/Alicante, Spain, contacto@jmsync.es). You may exercise your rights of access, rectification or erasure by writing to contacto@jmsync.es.',
+                'meta_title'        => 'Privacy Policy — JMSync',
+                'meta_description'  => 'Information on personal data processing at JMSync and the contact form.',
+                'is_indexable'      => false,
+                'status'            => 'published',
+            ],
+            [
+                'slug'              => 'cookies-policy',
+                'locale'            => 'en',
+                'translation_group' => 'cookies-policy',
+                'title'             => 'Cookies Policy',
+                'hero_title'        => 'Cookies Policy',
+                'hero_subtitle'     => 'Information on strictly necessary technical cookies at JMSync.',
+                'body'              => 'JMSync only uses strictly necessary technical cookies required for session handling and CSRF form security. No advertising tracking is active without consent.',
+                'meta_title'        => 'Cookies Policy — JMSync',
+                'meta_description'  => 'Information on the use of technical cookies on JMSync.',
+                'is_indexable'      => false,
+                'status'            => 'published',
             ],
         ];
 
@@ -247,7 +388,7 @@ class Page extends Model
             // Safely upgrade untouched template placeholders without overwriting custom edits
             $dirty = false;
             $slug = $data['slug'];
-            foreach (['title', 'hero_title', 'hero_subtitle', 'meta_title', 'meta_description'] as $field) {
+            foreach (['locale', 'translation_group', 'title', 'hero_title', 'hero_subtitle', 'meta_title', 'meta_description'] as $field) {
                 if (! array_key_exists($field, $data)) {
                     continue;
                 }

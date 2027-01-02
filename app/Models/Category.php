@@ -28,4 +28,19 @@ class Category extends Model
     {
         return $query->where('type', 'blog')->orderBy('order');
     }
+
+    public function localizedName(string $locale = 'es'): string
+    {
+        if ($locale !== 'en') {
+            return $this->name;
+        }
+
+        return match ($this->slug) {
+            'web-design'    => 'Web Design',
+            'app-design'    => 'App Design',
+            'marketing'     => 'Marketing',
+            'design-trends' => 'Design Trends',
+            default         => $this->name,
+        };
+    }
 }

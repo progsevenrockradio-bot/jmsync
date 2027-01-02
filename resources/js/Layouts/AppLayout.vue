@@ -3,6 +3,7 @@ import { Head } from '@inertiajs/vue3';
 import { usePage } from '@inertiajs/vue3';
 import AppHeader from '@/Components/AppHeader.vue';
 import AppFooter from '@/Components/AppFooter.vue';
+import { useLocale } from '@/composables/useLocale';
 
 const props = defineProps({
     title: {
@@ -12,16 +13,17 @@ const props = defineProps({
 });
 
 const page = usePage();
+const { isEn } = useLocale();
 </script>
 
 <template>
     <Head :title="title" />
 
     <!-- Skip to main content -->
-    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+    <a href="#main-content" class="skip-link">{{ isEn ? 'Skip to main content' : 'Saltar al contenido principal' }}</a>
 
     <!-- Scroll to top button -->
-    <a href="#main-content" id="slide_top" class="cmsmasters_slide_top_icon" aria-label="Volver arriba">
+    <a href="#main-content" id="slide_top" class="cmsmasters_slide_top_icon" :aria-label="isEn ? 'Back to top' : 'Volver arriba'">
         <span></span>
     </a>
 

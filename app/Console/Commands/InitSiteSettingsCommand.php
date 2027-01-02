@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\Page;
+use App\Models\Project;
 use App\Models\SiteSetting;
 use Illuminate\Console\Command;
 
@@ -16,8 +17,9 @@ class InitSiteSettingsCommand extends Command
     {
         $createdSettings = SiteSetting::ensureDefaults();
         $createdPages = Page::ensureDefaults();
+        $createdProjects = Project::ensureEnglishDefaults();
 
-        $this->info("Inicialización completada. Ajustes creados: {$createdSettings}. Páginas creadas: {$createdPages}.");
+        $this->info("Inicialización completada. Ajustes creados: {$createdSettings}. Páginas creadas: {$createdPages}. Proyectos EN creados: {$createdProjects}.");
 
         return self::SUCCESS;
     }

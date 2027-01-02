@@ -1,13 +1,16 @@
 <script setup>
 import { Head, Link } from '@inertiajs/vue3';
+import { useLocale } from '@/composables/useLocale';
 
 const props = defineProps({
     cmsPage: Object,
 });
+
+const { isEn, routePath } = useLocale();
 </script>
 
 <template>
-    <Head :title="cmsPage?.title || 'Página'" />
+    <Head :title="cmsPage?.title || (isEn ? 'Page' : 'Página')" />
 
     <div class="cmsmasters_headline">
         <div class="cmsmasters_headline_inner">
@@ -25,8 +28,8 @@ const props = defineProps({
         </div>
 
         <div class="cms-page-actions">
-            <Link href="/contacto" class="btn-jmsync btn-jmsync-accent">
-                Contactar con JMSync
+            <Link :href="routePath('/contacto', '/en/contact')" class="btn-jmsync btn-jmsync-accent">
+                {{ isEn ? 'Contact JMSync' : 'Contactar con JMSync' }}
             </Link>
         </div>
     </section>

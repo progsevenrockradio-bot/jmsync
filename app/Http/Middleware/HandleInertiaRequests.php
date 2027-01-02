@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Models\MenuItem;
 use App\Models\SiteSetting;
+use App\Services\SeoService;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -27,16 +28,17 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
-        // Resolve navigation menus (DB first, config fallback)
-        $primaryNav  = $this->resolveMenu('primary');
-        $footerNav   = $this->resolveMenu('footer');
+        $locale = app()->getLocale() === 'en' ? 'en' : 'es';
 
-        // Site settings (DB + config fallback)
-        $settings = $this->resolveSiteSettings();
+        $primaryNav = $this->resolveMenu('primary', $locale);
+        $footerNav  = $this->resolveMenu('footer', $locale);
+        $settings   = $this->resolveSiteSettings($locale);
 
         return array_merge(parent::share($request), [
-            'site' => $settings,
-            'nav'  => [
+            'locale'        => $locale,
+            'alternateUrls' => fn () => SeoService::resolveAlternateUrls($request, $request->route()?->getAction('controller') ? null : null),
+            'site'          => $settings,
+            'nav'           => [
                 'primary' => $primaryNav,
                 'footer'  => $footerNav,
             ],
@@ -47,33 +49,80 @@ class HandleInertiaRequests extends Middleware
         ]);
     }
 
-    private function resolveMenu(string $location): array
+    private function resolveMenu(string $location, string $locale): array
     {
+        $isEn = $locale === 'en';
+        $labelTranslations = [
+            'Inicio'    => 'Home',
+            'Servicios' => 'Services',
+            'Proyectos' => 'Projects',
+            'Portfolio' => 'Portfolio',
+            'Blog'      => 'Blog',
+            'Contacto'  => 'Contact',
+        ];
+
         try {
-            $dbMenu = MenuItem::menuTree($location);
+            $dbMenu = MenuItem::with('children')->location($location)->get();
             if ($dbMenu->isNotEmpty()) {
-                return $dbMenu->toArray();
+                return $dbMenu->map(function ($item) use ($isEn, $labelTranslations) {
+                    $href = $this->resolveLocalizedHref($item->route_name, $item->href, $isEn);
+                    $label = $isEn ? ($labelTranslations[$item->label] ?? $item->label) : $item->label;
+
+                    return [
+                        'id'           => $item->id,
+                        'label'        => $label,
+                        'href'         => $href,
+                        'open_new_tab' => $item->open_new_tab,
+                        'css_class'    => $item->css_class,
+                        'children'     => $item->children->map(fn ($child) => [
+                            'id'           => $child->id,
+                            'label'        => $isEn ? ($labelTranslations[$child->label] ?? $child->label) : $child->label,
+                            'href'         => $this->resolveLocalizedHref($child->route_name, $child->href, $isEn),
+                            'open_new_tab' => $child->open_new_tab,
+                            'css_class'    => $child->css_class,
+                            'children'     => [],
+                        ])->toArray(),
+                    ];
+                })->toArray();
             }
         } catch (\Exception $e) {
             // DB not ready yet
         }
 
-        // Fallback to config
         $configKey = $location === 'primary' ? 'nav_primary' : 'nav_footer';
-        return collect(config("jmsync.{$configKey}", []))->map(function ($item) {
+        return collect(config("jmsync.{$configKey}", []))->map(function ($item) use ($isEn, $labelTranslations) {
+            $routeName = $item['route'] ?? null;
+            $href = $this->resolveLocalizedHref($routeName, $item['url'] ?? '#', $isEn);
+            $label = $isEn ? ($labelTranslations[$item['label']] ?? $item['label']) : $item['label'];
+
             return [
-                'label'       => $item['label'],
-                'href'        => isset($item['route']) ? route($item['route']) : ($item['url'] ?? '#'),
-                'open_new_tab'=> false,
-                'css_class'   => null,
-                'children'    => $item['children'] ?? [],
+                'label'        => $label,
+                'href'         => $href,
+                'open_new_tab' => false,
+                'css_class'    => null,
+                'children'     => $item['children'] ?? [],
             ];
         })->toArray();
     }
 
-    private function resolveSiteSettings(): array
+    private function resolveLocalizedHref(?string $routeName, string $fallbackUrl, bool $isEn): string
+    {
+        if ($routeName) {
+            $targetRoute = $isEn && ! str_starts_with($routeName, 'en.') ? "en.{$routeName}" : $routeName;
+            try {
+                return route($targetRoute);
+            } catch (\Exception $e) {
+                // Fallback below
+            }
+        }
+
+        return $fallbackUrl;
+    }
+
+    private function resolveSiteSettings(string $locale): array
     {
         $cfg = config('jmsync');
+        $isEn = $locale === 'en';
 
         try {
             $db = SiteSetting::all()->pluck('value', 'key')->toArray();
@@ -86,6 +135,19 @@ class HandleInertiaRequests extends Middleware
 
             return $trimmed !== '' ? $trimmed : null;
         };
+
+        $footerTagline = $isEn
+            ? 'IT support, web development and systems integration for SMEs and professionals.'
+            : ($db['footer_tagline'] ?? $cfg['footer']['tagline']);
+
+        $footerCopyright = $isEn
+            ? '&copy; ' . date('Y') . ' JMSync. All rights reserved.'
+            : ($db['footer_copyright'] ?? $cfg['footer']['copyright']);
+
+        $footerAddress = $normalizeString($db['footer_address'] ?? $cfg['footer']['address']);
+        if ($isEn && $footerAddress === 'Elche/Alicante') {
+            $footerAddress = 'Elche / Alicante, Spain';
+        }
 
         return [
             'name'         => $db['site_name']    ?? $cfg['site_name'],
@@ -100,9 +162,9 @@ class HandleInertiaRequests extends Middleware
             ],
             'footer'       => [
                 'type'             => $db['footer_type']             ?? $cfg['footer']['type'],
-                'tagline'          => $db['footer_tagline']          ?? $cfg['footer']['tagline'],
-                'copyright'        => $db['footer_copyright']        ?? $cfg['footer']['copyright'],
-                'address'          => $normalizeString($db['footer_address'] ?? $cfg['footer']['address']),
+                'tagline'          => $footerTagline,
+                'copyright'        => $footerCopyright,
+                'address'          => $footerAddress,
                 'email'            => $normalizeString($db['footer_email']   ?? $cfg['footer']['email']),
                 'phone'            => $normalizeString($db['footer_phone']   ?? $cfg['footer']['phone']),
                 'show_newsletter'  => SiteSetting::toBoolean($db['footer_show_newsletter'] ?? $cfg['footer']['show_newsletter'], false),

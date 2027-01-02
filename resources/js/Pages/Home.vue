@@ -1,16 +1,19 @@
 <script setup>
 import { Head, Link } from '@inertiajs/vue3';
 import ServiceIllustration from '@/Components/ServiceIllustration.vue';
+import { useLocale } from '@/composables/useLocale';
 
 const props = defineProps({
     featuredProjects: Array,
     latestPosts: Array,
     homeContent: Object,
 });
+
+const { isEn, prefix, routePath } = useLocale();
 </script>
 
 <template>
-    <Head title="Inicio" />
+    <Head :title="isEn ? 'Home' : 'Inicio'" />
 
     <!-- ====================== HERO SECTION ====================== -->
     <section class="hero-section">
@@ -24,11 +27,11 @@ const props = defineProps({
                     {{ homeContent?.hero_subtitle || 'Soporte informático, desarrollo web e integración de sistemas para pymes y profesionales en Elche y Alicante. Te ayudo a mantener tus equipos y aplicaciones en funcionamiento y simplificar procesos.' }}
                 </p>
                 <div class="hero-actions">
-                    <Link href="/contacto" class="btn-jmsync btn-jmsync-accent hero-cta">
-                        {{ homeContent?.cta_primary_label || 'Solicitar presupuesto' }}
+                    <Link :href="routePath('/contacto', '/en/contact')" class="btn-jmsync btn-jmsync-accent hero-cta">
+                        {{ homeContent?.cta_primary_label || (isEn ? 'Request a quote' : 'Solicitar presupuesto') }}
                     </Link>
-                    <Link href="/servicios" class="btn-jmsync hero-cta">
-                        {{ homeContent?.cta_secondary_label || 'Ver servicios' }}
+                    <Link :href="routePath('/servicios', '/en/services')" class="btn-jmsync hero-cta">
+                        {{ homeContent?.cta_secondary_label || (isEn ? 'View services' : 'Ver servicios') }}
                     </Link>
                 </div>
             </div>
@@ -60,8 +63,8 @@ const props = defineProps({
                 <p v-if="homeContent?.show_accreditation && homeContent?.accreditation_text" class="power-accreditation">
                     {{ homeContent.accreditation_text }}
                 </p>
-                <Link href="/servicios" class="btn-jmsync">
-                    Ver servicios
+                <Link :href="routePath('/servicios', '/en/services')" class="btn-jmsync">
+                    {{ homeContent?.cta_secondary_label || (isEn ? 'View services' : 'Ver servicios') }}
                 </Link>
             </div>
         </div>
@@ -82,11 +85,12 @@ const props = defineProps({
             <div class="services-header">
                 <div>
                     <h2 class="section-heading">
-                        Servicios <span class="text-outline">principales</span>
+                        <template v-if="isEn">Core <span class="text-outline">services</span></template>
+                        <template v-else>Servicios <span class="text-outline">principales</span></template>
                     </h2>
                 </div>
-                <Link href="/servicios" class="btn-jmsync">
-                    Ver todos los servicios
+                <Link :href="routePath('/servicios', '/en/services')" class="btn-jmsync">
+                    {{ isEn ? 'View all services' : 'Ver todos los servicios' }}
                 </Link>
             </div>
 
@@ -117,7 +121,8 @@ const props = defineProps({
             <!-- Cómo trabajo (4 pasos) -->
             <div class="process-wrap">
                 <h2 class="section-heading" style="margin-top: 80px;">
-                    Cómo <span class="text-outline">trabajo</span>
+                    <template v-if="isEn">How <span class="text-outline">I work</span></template>
+                    <template v-else>Cómo <span class="text-outline">trabajo</span></template>
                 </h2>
                 <div class="process-grid">
                     <div
@@ -144,9 +149,10 @@ const props = defineProps({
         <div class="portfolio-inner">
             <div class="portfolio-header">
                 <h2 class="section-heading">
-                    Proyectos <span class="text-outline">destacados</span>
+                    <template v-if="isEn">Featured <span class="text-outline">projects</span></template>
+                    <template v-else>Proyectos <span class="text-outline">destacados</span></template>
                 </h2>
-                <Link href="/portfolio" class="btn-jmsync">Ver proyectos</Link>
+                <Link :href="`${prefix}/portfolio`" class="btn-jmsync">{{ isEn ? 'View projects' : 'Ver proyectos' }}</Link>
             </div>
 
             <div class="portfolio-grid">
@@ -155,7 +161,7 @@ const props = defineProps({
                     :key="project.id"
                     class="portfolio-card"
                 >
-                    <Link :href="`/portfolio/${project.slug}`" class="portfolio-card-link">
+                    <Link :href="`${prefix}/portfolio/${project.slug}`" class="portfolio-card-link">
                         <div class="portfolio-card-img-wrap">
                             <img
                                 v-if="project.featured_image"
@@ -182,9 +188,10 @@ const props = defineProps({
         <div class="blog-inner">
             <div class="blog-header">
                 <h2 class="section-heading">
-                    Últimas <span class="text-outline">NOTICIAS</span>
+                    <template v-if="isEn">Latest <span class="text-outline">NEWS</span></template>
+                    <template v-else>Últimas <span class="text-outline">NOTICIAS</span></template>
                 </h2>
-                <Link href="/blog" class="btn-jmsync">VER BLOG</Link>
+                <Link :href="`${prefix}/blog`" class="btn-jmsync">{{ isEn ? 'VIEW BLOG' : 'VER BLOG' }}</Link>
             </div>
 
             <div class="blog-grid">
@@ -193,7 +200,7 @@ const props = defineProps({
                     :key="post.id"
                     class="blog-card"
                 >
-                    <Link :href="`/blog/${post.slug}`" class="blog-card-link">
+                    <Link :href="`${prefix}/blog/${post.slug}`" class="blog-card-link">
                         <div class="blog-card-img-wrap">
                             <img
                                 v-if="post.featured_image"
@@ -211,10 +218,10 @@ const props = defineProps({
                             <p class="blog-card-excerpt">{{ post.excerpt }}</p>
                             <div class="blog-card-meta">
                                 <span>{{ post.published_at }}</span>
-                                <span>{{ post.reading_time }} min lectura</span>
+                                <span>{{ post.reading_time }} {{ isEn ? 'min read' : 'min lectura' }}</span>
                             </div>
                             <span class="btn-jmsync btn-jmsync-accent" style="font-size:0.7rem;padding:8px 20px;margin-top:16px;display:inline-block;">
-                                LEER MÁS
+                                {{ isEn ? 'READ MORE' : 'LEER MÁS' }}
                             </span>
                         </div>
                     </Link>
@@ -230,8 +237,8 @@ const props = defineProps({
                 {{ homeContent?.cta_bottom_title || '¿Listo para mejorar tus procesos y sistemas?' }}
             </h2>
             <p class="cta-desc">{{ homeContent?.cta_bottom_desc || 'Cuéntame qué necesitas y definiremos una solución proporcionada y verificable.' }}</p>
-            <Link href="/contacto" class="btn-jmsync btn-jmsync-accent" style="font-size:0.85rem;padding:16px 48px;">
-                {{ homeContent?.cta_bottom_label || 'Solicitar presupuesto' }}
+            <Link :href="routePath('/contacto', '/en/contact')" class="btn-jmsync btn-jmsync-accent" style="font-size:0.85rem;padding:16px 48px;">
+                {{ homeContent?.cta_bottom_label || (isEn ? 'Request a quote' : 'Solicitar presupuesto') }}
             </Link>
         </div>
     </section>

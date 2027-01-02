@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue';
-import { Link, usePage } from '@inertiajs/vue3';
+import { Link } from '@inertiajs/vue3';
+import { useLocale } from '@/composables/useLocale';
 
 const props = defineProps({
     site: Object,
@@ -9,7 +10,7 @@ const props = defineProps({
 
 const mobileOpen = ref(false);
 const scrolled = ref(false);
-const page = usePage();
+const { locale, isEn, alternateUrls } = useLocale();
 
 function handleScroll() {
     scrolled.value = window.scrollY > 20;
@@ -36,7 +37,7 @@ function isActive(href) {
 
                 <!-- Logo -->
                 <div class="logo_wrap">
-                    <Link href="/" class="site-logo" :aria-label="site?.name || 'JMSync'">
+                    <Link :href="isEn ? '/en' : '/'" class="site-logo" :aria-label="site?.name || 'JMSync'">
                         <template v-if="site?.logo">
                             <img :src="site.logo" :alt="site.name" style="height:40px;width:auto;" />
                         </template>
@@ -79,6 +80,25 @@ function isActive(href) {
                     </nav>
                 </div>
 
+                <!-- Language Switcher (Desktop) -->
+                <div class="jmsync-lang-switcher jmsync-lang-switcher--desktop" role="navigation" :aria-label="isEn ? 'Language selector' : 'Selector de idioma'">
+                    <a
+                        :href="alternateUrls.es"
+                        :class="['jmsync-lang-link', { 'is-active': locale === 'es' }]"
+                        :aria-current="locale === 'es' ? 'true' : undefined"
+                        hreflang="es"
+                        lang="es"
+                    >ES</a>
+                    <span class="jmsync-lang-sep" aria-hidden="true">|</span>
+                    <a
+                        :href="alternateUrls.en"
+                        :class="['jmsync-lang-link', { 'is-active': locale === 'en' }]"
+                        :aria-current="locale === 'en' ? 'true' : undefined"
+                        hreflang="en"
+                        lang="en"
+                    >EN</a>
+                </div>
+
                 <!-- Mobile burger button -->
                 <button
                     class="responsive_nav resp_mid_nav cmsmasters_theme_icon_resp_nav"
@@ -86,7 +106,7 @@ function isActive(href) {
                     @click="mobileOpen = !mobileOpen"
                     :aria-expanded="mobileOpen"
                     aria-controls="mobile-nav"
-                    aria-label="Abrir menú de navegación"
+                    :aria-label="isEn ? 'Open navigation menu' : 'Abrir menú de navegación'"
                 >
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <line x1="3" y1="6" x2="21" y2="6"/>
@@ -124,6 +144,25 @@ function isActive(href) {
                             </ul>
                         </li>
                     </ul>
+                    <div class="jmsync-lang-switcher jmsync-lang-switcher--mobile" role="navigation" :aria-label="isEn ? 'Language selector' : 'Selector de idioma'">
+                        <a
+                            :href="alternateUrls.es"
+                            :class="['jmsync-lang-link', { 'is-active': locale === 'es' }]"
+                            :aria-current="locale === 'es' ? 'true' : undefined"
+                            hreflang="es"
+                            lang="es"
+                            @click="mobileOpen = false"
+                        >ES</a>
+                        <span class="jmsync-lang-sep" aria-hidden="true">|</span>
+                        <a
+                            :href="alternateUrls.en"
+                            :class="['jmsync-lang-link', { 'is-active': locale === 'en' }]"
+                            :aria-current="locale === 'en' ? 'true' : undefined"
+                            hreflang="en"
+                            lang="en"
+                            @click="mobileOpen = false"
+                        >EN</a>
+                    </div>
                 </nav>
             </div>
         </transition>
@@ -225,6 +264,44 @@ function isActive(href) {
     .responsive_nav {
         display: block !important;
     }
+    .jmsync-lang-switcher--desktop {
+        display: none !important;
+    }
+}
+
+.jmsync-lang-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    justify-self: end;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.jmsync-lang-switcher--mobile {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.jmsync-lang-link {
+    color: rgba(255, 255, 255, 0.65);
+    text-decoration: none;
+    padding: 4px 2px;
+    transition: color 0.2s ease;
+}
+
+.jmsync-lang-link:hover,
+.jmsync-lang-link:focus-visible,
+.jmsync-lang-link.is-active {
+    color: var(--jmsync-accent, #4dd8e3);
+}
+
+.jmsync-lang-sep {
+    color: rgba(255, 255, 255, 0.3);
+    font-weight: 400;
 }
 
 .slide-down-enter-active,

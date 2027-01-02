@@ -1,10 +1,13 @@
 <script setup>
 import { Head, Link } from '@inertiajs/vue3';
+import { useLocale } from '@/composables/useLocale';
 
 const props = defineProps({
     project: Object,
     relatedProjects: Array,
 });
+
+const { isEn, prefix } = useLocale();
 </script>
 
 <template>
@@ -31,7 +34,7 @@ const props = defineProps({
                     />
                 </div>
                 <div class="project-description">
-                    <h2 style="font-size: 1.5rem; font-weight: 700; color: #fff; margin-bottom: 20px;">Detalle del Proyecto</h2>
+                    <h2 style="font-size: 1.5rem; font-weight: 700; color: #fff; margin-bottom: 20px;">{{ isEn ? 'Project Details' : 'Detalle del Proyecto' }}</h2>
                     <div class="rich-html-content" v-html="project.description"></div>
                 </div>
             </div>
@@ -40,21 +43,21 @@ const props = defineProps({
             <div>
                 <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); padding: 32px;">
                     <h3 style="font-size: 1.2rem; font-weight: 700; color: #fff; margin-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 16px;">
-                        Información
+                        {{ isEn ? 'Information' : 'Información' }}
                     </h3>
                     
                     <div style="margin-bottom: 20px;">
-                        <span style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #4dd8e3; display: block; margin-bottom: 4px;">Categoría</span>
+                        <span style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #4dd8e3; display: block; margin-bottom: 4px;">{{ isEn ? 'Category' : 'Categoría' }}</span>
                         <span style="font-size: 0.95rem; color: #fff;">{{ project.category }}</span>
                     </div>
 
                     <div style="margin-bottom: 20px;" v-if="project.client">
-                        <span style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #4dd8e3; display: block; margin-bottom: 4px;">Cliente</span>
+                        <span style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #4dd8e3; display: block; margin-bottom: 4px;">{{ isEn ? 'Client' : 'Cliente' }}</span>
                         <span style="font-size: 0.95rem; color: #fff;">{{ project.client }}</span>
                     </div>
 
                     <div style="margin-bottom: 20px;" v-if="project.completed_at">
-                        <span style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #4dd8e3; display: block; margin-bottom: 4px;">Año</span>
+                        <span style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #4dd8e3; display: block; margin-bottom: 4px;">{{ isEn ? 'Year' : 'Año' }}</span>
                         <span style="font-size: 0.95rem; color: #fff;">{{ project.completed_at }}</span>
                     </div>
 
@@ -65,7 +68,7 @@ const props = defineProps({
                             class="btn-jmsync btn-jmsync-accent"
                             style="width: 100%; text-align: center;"
                         >
-                            Visitar Sitio
+                            {{ isEn ? 'Visit Website' : 'Visitar Sitio' }}
                         </a>
                     </div>
                 </div>
@@ -76,11 +79,12 @@ const props = defineProps({
         <!-- Related Projects -->
         <div v-if="relatedProjects?.length" style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 60px;">
             <h3 style="font-size: 1.5rem; font-weight: 800; color: #fff; margin-bottom: 40px; text-transform: uppercase; letter-spacing: 0.05em;">
-                Proyectos <span class="text-outline">Relacionados</span>
+                <template v-if="isEn">Related <span class="text-outline">Projects</span></template>
+                <template v-else>Proyectos <span class="text-outline">Relacionados</span></template>
             </h3>
             <div class="related-projects-grid">
                 <div v-for="rel in relatedProjects" :key="rel.id" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); transition: var(--jmsync-transition);">
-                    <Link :href="`/portfolio/${rel.slug}`" style="display: block;">
+                    <Link :href="`${prefix}/portfolio/${rel.slug}`" style="display: block;">
                         <div style="aspect-ratio: 4/3; overflow: hidden; background: rgba(77,216,227,0.05);">
                             <img
                                 v-if="rel.featured_image"

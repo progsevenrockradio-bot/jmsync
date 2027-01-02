@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue';
 import { Head, Link } from '@inertiajs/vue3';
+import { useLocale } from '@/composables/useLocale';
 
 const props = defineProps({
     projects: Array,
@@ -8,6 +9,7 @@ const props = defineProps({
     pageContent: Object,
 });
 
+const { isEn, prefix } = useLocale();
 const activeCategory = ref('all');
 
 const filteredProjects = computed(() => {
@@ -49,13 +51,15 @@ function bentoGlowClass(idx) {
 </script>
 
 <template>
-    <Head title="Proyectos" />
+    <Head :title="isEn ? 'Projects' : 'Proyectos'" />
 
     <div class="cmsmasters_headline">
         <div class="cmsmasters_headline_inner">
-            <h1 class="cmsmasters_headline_title">{{ pageContent?.hero_title || 'Proyectos y soluciones tecnológicas' }}</h1>
+            <h1 class="cmsmasters_headline_title">{{ pageContent?.hero_title || (isEn ? 'Projects and technology solutions' : 'Proyectos y soluciones tecnológicas') }}</h1>
             <p class="portfolio-hero-subtitle">
-                {{ pageContent?.hero_subtitle || 'Una selección de proyectos que muestran cómo se aplican las tecnologías a necesidades concretas. Cada caso explica el objetivo, el trabajo realizado y el resultado comprobado.' }}
+                {{ pageContent?.hero_subtitle || (isEn
+                    ? 'A selection of projects showing how technology is applied to real needs. Each case explains the objective, the work carried out and the verified result.'
+                    : 'Una selección de proyectos que muestran cómo se aplican las tecnologías a necesidades concretas. Cada caso explica el objetivo, el trabajo realizado y el resultado comprobado.') }}
             </p>
         </div>
     </div>
@@ -63,14 +67,14 @@ function bentoGlowClass(idx) {
     <section class="portfolio-list-section">
 
         <!-- Filter bar -->
-        <div class="portfolio-filters" role="group" aria-label="Filtrar proyectos por categoría">
+        <div class="portfolio-filters" role="group" :aria-label="isEn ? 'Filter projects by category' : 'Filtrar proyectos por categoría'">
             <button
                 type="button"
                 @click="activeCategory = 'all'"
                 :class="['portfolio-filter-btn', { 'is-active': activeCategory === 'all' }]"
                 :aria-pressed="activeCategory === 'all'"
             >
-                Todos
+                {{ isEn ? 'All' : 'Todos' }}
             </button>
             <button
                 type="button"
@@ -91,7 +95,7 @@ function bentoGlowClass(idx) {
                 :key="project.id"
                 :class="['bento-card', bentoSpanClass(idx, filteredProjects.length), bentoGlowClass(idx)]"
             >
-                <Link :href="`/portfolio/${project.slug}`" class="bento-card-link">
+                <Link :href="`${prefix}/portfolio/${project.slug}`" class="bento-card-link">
                     <div class="bento-media">
                         <img
                             v-if="project.featured_image"
@@ -116,7 +120,7 @@ function bentoGlowClass(idx) {
                         <p v-if="project.excerpt" class="bento-excerpt">
                             {{ project.excerpt }}
                         </p>
-                        <span class="bento-cta">Ver proyecto →</span>
+                        <span class="bento-cta">{{ isEn ? 'View project →' : 'Ver proyecto →' }}</span>
                     </div>
                 </Link>
             </article>

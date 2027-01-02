@@ -1,10 +1,13 @@
 <script setup>
 import { Head, Link } from '@inertiajs/vue3';
+import { useLocale } from '@/composables/useLocale';
 
 const props = defineProps({
     post: Object,
     relatedPosts: Array,
 });
+
+const { isEn, prefix } = useLocale();
 </script>
 
 <template>
@@ -23,11 +26,11 @@ const props = defineProps({
             <div style="display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: 0.85rem; color: rgba(255,255,255,0.5); align-items: center; margin-bottom: 30px;">
                 <span style="color: #4dd8e3; font-weight: 700; text-transform: uppercase;">{{ post.category }}</span>
                 <span>•</span>
-                <span>Por {{ post.author }}</span>
+                <span>{{ isEn ? 'By' : 'Por' }} {{ post.author }}</span>
                 <span>•</span>
                 <span>{{ post.published_at }}</span>
                 <span>•</span>
-                <span>{{ post.reading_time }} min lectura</span>
+                <span>{{ post.reading_time }} {{ isEn ? 'min read' : 'min lectura' }}</span>
             </div>
 
             <!-- Image -->
@@ -62,11 +65,12 @@ const props = defineProps({
         <!-- Related Posts -->
         <div v-if="relatedPosts?.length" style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 60px;">
             <h3 style="font-size: 1.5rem; font-weight: 800; color: #fff; margin-bottom: 40px; text-transform: uppercase; letter-spacing: 0.05em;">
-                Entradas <span class="text-outline">Relacionadas</span>
+                <template v-if="isEn">Related <span class="text-outline">Posts</span></template>
+                <template v-else>Entradas <span class="text-outline">Relacionadas</span></template>
             </h3>
             <div class="related-posts-grid">
                 <div v-for="rel in relatedPosts" :key="rel.id" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); transition: var(--jmsync-transition);">
-                    <Link :href="`/blog/${rel.slug}`" style="display: block;">
+                    <Link :href="`${prefix}/blog/${rel.slug}`" style="display: block;">
                         <div style="aspect-ratio: 16/9; overflow: hidden; background: rgba(77,216,227,0.05);">
                             <img
                                 v-if="rel.featured_image"

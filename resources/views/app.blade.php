@@ -13,6 +13,9 @@
     <meta name="description" content="{{ $seo['description'] }}" />
     <meta name="robots" content="{{ $seo['robots'] }}" />
     <link rel="canonical" href="{{ $seo['canonical'] }}" />
+    @foreach($seo['hreflang'] ?? [] as $lang => $href)
+        <link rel="alternate" hreflang="{{ $lang }}" href="{{ $href }}" />
+    @endforeach
 
     @if(!empty($seo['google_site_verification']))
         <meta name="google-site-verification" content="{{ $seo['google_site_verification'] }}" />
@@ -20,6 +23,7 @@
 
     {{-- Open Graph --}}
     <meta property="og:type" content="{{ $seo['og_type'] }}" />
+    <meta property="og:locale" content="{{ $seo['og_locale'] ?? 'es_ES' }}" />
     <meta property="og:site_name" content="{{ $seo['site_name'] }}" />
     <meta property="og:title" content="{{ $seo['og_title'] }}" />
     <meta property="og:description" content="{{ $seo['og_description'] }}" />

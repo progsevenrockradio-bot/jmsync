@@ -1,12 +1,14 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
+import { useLocale } from '@/composables/useLocale';
 
 const props = defineProps({
     pageContent: Object,
 });
 
 const page = usePage();
+const { isEn, routePath } = useLocale();
 
 const contactAddress = computed(() => {
     const val = page.props.site?.footer?.address;
@@ -41,7 +43,7 @@ function submit() {
     formSuccess.value = false;
     rateLimitError.value = '';
 
-    form.post('/contacto', {
+    form.post(routePath('/contacto', '/en/contact'), {
         preserveScroll: true,
         onSuccess: () => {
             if (page.props.flash?.success && !page.props.flash?.error) {
@@ -54,7 +56,9 @@ function submit() {
         },
         onError: (errors) => {
             if (!Object.keys(errors).length) {
-                rateLimitError.value = 'Has realizado demasiados intentos seguidos. Por favor, espera un minuto e inténtalo de nuevo.';
+                rateLimitError.value = isEn.value
+                    ? 'Too many attempts in a row. Please wait a minute and try again.'
+                    : 'Has realizado demasiados intentos seguidos. Por favor, espera un minuto e inténtalo de nuevo.';
             }
         },
     });
@@ -62,11 +66,11 @@ function submit() {
 </script>
 
 <template>
-    <Head title="Contacto" />
+    <Head :title="isEn ? 'Contact' : 'Contacto'" />
 
     <div class="cmsmasters_headline">
         <div class="cmsmasters_headline_inner">
-            <h1 class="cmsmasters_headline_title">{{ pageContent?.hero_title || 'Hablemos de tu proyecto' }}</h1>
+            <h1 class="cmsmasters_headline_title">{{ pageContent?.hero_title || (isEn ? "Let's talk about your project" : 'Hablemos de tu proyecto') }}</h1>
         </div>
     </div>
 
@@ -77,18 +81,20 @@ function submit() {
             <!-- Left: Contact Info -->
             <div>
                 <h2 class="contact-heading">
-                    ¿En qué puedo ayudarte?
+                    {{ isEn ? 'How can I help you?' : '¿En qué puedo ayudarte?' }}
                 </h2>
 
                 <p class="contact-intro">
-                    {{ pageContent?.hero_subtitle || 'Cuéntame qué necesitas resolver y cómo trabajas actualmente. Revisaré tu consulta para definir el alcance y proponerte una solución adecuada.' }}
+                    {{ pageContent?.hero_subtitle || (isEn
+                        ? 'Tell me what you need to solve and how you currently work. I will review your enquiry to define the scope and propose a suitable solution.'
+                        : 'Cuéntame qué necesitas resolver y cómo trabajas actualmente. Revisaré tu consulta para definir el alcance y proponerte una solución adecuada.') }}
                 </p>
 
                 <div v-if="hasContactInfo" class="contact-info-list">
                     <div v-if="contactAddress" class="contact-info-item">
                         <span class="contact-info-icon">📍</span>
                         <div>
-                            <strong class="contact-info-label">Ubicación</strong>
+                            <strong class="contact-info-label">{{ isEn ? 'Location' : 'Ubicación' }}</strong>
                             <span class="contact-info-value">{{ contactAddress }}</span>
                         </div>
                     </div>
@@ -106,7 +112,7 @@ function submit() {
                     <div v-if="contactPhone" class="contact-info-item">
                         <span class="contact-info-icon">📞</span>
                         <div>
-                            <strong class="contact-info-label">Teléfono</strong>
+                            <strong class="contact-info-label">{{ isEn ? 'Phone' : 'Teléfono' }}</strong>
                             <a :href="'tel:' + contactPhone" class="contact-info-value">
                                 {{ contactPhone }}
                             </a>
@@ -119,7 +125,7 @@ function submit() {
             <div>
                 <div class="contact-form-card">
                     <h3 class="contact-form-title">
-                        Envíanos un Mensaje
+                        {{ isEn ? 'Send Us a Message' : 'Envíanos un Mensaje' }}
                     </h3>
 
                     <!-- Success Alert -->
@@ -127,7 +133,7 @@ function submit() {
                         v-if="(formSuccess || page.props.flash?.success) && !page.props.flash?.error"
                         class="contact-alert contact-alert--success"
                     >
-                        {{ page.props.flash?.success || '¡Mensaje enviado con éxito! Te responderemos muy pronto.' }}
+                        {{ page.props.flash?.success || (isEn ? 'Message sent successfully! We will reply very soon.' : '¡Mensaje enviado con éxito! Te responderemos muy pronto.') }}
                     </div>
 
                     <!-- Error Alert -->
@@ -152,14 +158,14 @@ function submit() {
                         </div>
 
                         <div>
-                            <label for="contact-name" class="contact-label">Nombre completo *</label>
+                            <label for="contact-name" class="contact-label">{{ isEn ? 'Full name *' : 'Nombre completo *' }}</label>
                             <input
                                 id="contact-name"
                                 v-model="form.name"
                                 type="text"
                                 name="name"
                                 autocomplete="name"
-                                placeholder="Tu nombre y apellidos"
+                                :placeholder="isEn ? 'Your full name' : 'Tu nombre y apellidos'"
                                 required
                                 :aria-invalid="Boolean(form.errors.name)"
                                 :aria-describedby="form.errors.name ? 'contact-name-error' : undefined"
@@ -169,14 +175,14 @@ function submit() {
                         </div>
 
                         <div>
-                            <label for="contact-email" class="contact-label">Correo electrónico *</label>
+                            <label for="contact-email" class="contact-label">{{ isEn ? 'Email address *' : 'Correo electrónico *' }}</label>
                             <input
                                 id="contact-email"
                                 v-model="form.email"
                                 type="email"
                                 name="email"
                                 autocomplete="email"
-                                placeholder="tu@correo.es"
+                                :placeholder="isEn ? 'you@company.com' : 'tu@correo.es'"
                                 required
                                 :aria-invalid="Boolean(form.errors.email)"
                                 :aria-describedby="form.errors.email ? 'contact-email-error' : undefined"
@@ -186,7 +192,7 @@ function submit() {
                         </div>
 
                         <div>
-                            <label for="contact-phone" class="contact-label">Teléfono (opcional)</label>
+                            <label for="contact-phone" class="contact-label">{{ isEn ? 'Phone (optional)' : 'Teléfono (opcional)' }}</label>
                             <input
                                 id="contact-phone"
                                 v-model="form.phone"
@@ -202,14 +208,14 @@ function submit() {
                         </div>
 
                         <div>
-                            <label for="contact-subject" class="contact-label">Asunto (opcional)</label>
+                            <label for="contact-subject" class="contact-label">{{ isEn ? 'Subject (optional)' : 'Asunto (opcional)' }}</label>
                             <input
                                 id="contact-subject"
                                 v-model="form.subject"
                                 type="text"
                                 name="subject"
                                 autocomplete="off"
-                                placeholder="Motivo de la consulta"
+                                :placeholder="isEn ? 'Reason for your enquiry' : 'Motivo de la consulta'"
                                 :aria-invalid="Boolean(form.errors.subject)"
                                 :aria-describedby="form.errors.subject ? 'contact-subject-error' : undefined"
                                 class="contact-input"
@@ -218,12 +224,12 @@ function submit() {
                         </div>
 
                         <div>
-                            <label for="contact-message" class="contact-label">Mensaje *</label>
+                            <label for="contact-message" class="contact-label">{{ isEn ? 'Message *' : 'Mensaje *' }}</label>
                             <textarea
                                 id="contact-message"
                                 v-model="form.message"
                                 name="message"
-                                placeholder="Cuéntanos brevemente tu proyecto o consulta"
+                                :placeholder="isEn ? 'Briefly tell us about your project or enquiry' : 'Cuéntanos brevemente tu proyecto o consulta'"
                                 required
                                 rows="5"
                                 :aria-invalid="Boolean(form.errors.message)"
@@ -234,8 +240,14 @@ function submit() {
                         </div>
 
                         <p class="contact-privacy-note">
-                            Al enviar este formulario aceptas el tratamiento de tus datos exclusivamente para responder a tu consulta conforme a nuestra
-                            <Link href="/politica-privacidad" class="contact-privacy-link">Política de Privacidad</Link>.
+                            <template v-if="isEn">
+                                By submitting this form you agree to the processing of your data solely to reply to your enquiry in accordance with our
+                                <Link href="/en/privacy-policy" class="contact-privacy-link">Privacy Policy</Link>.
+                            </template>
+                            <template v-else>
+                                Al enviar este formulario aceptas el tratamiento de tus datos exclusivamente para responder a tu consulta conforme a nuestra
+                                <Link href="/politica-privacidad" class="contact-privacy-link">Política de Privacidad</Link>.
+                            </template>
                         </p>
 
                         <button
@@ -244,7 +256,7 @@ function submit() {
                             style="width: 100%; cursor: pointer;"
                             :disabled="form.processing"
                         >
-                            {{ form.processing ? 'Enviando...' : 'Enviar consulta' }}
+                            {{ form.processing ? (isEn ? 'Sending...' : 'Enviando...') : (isEn ? 'Send enquiry' : 'Enviar consulta') }}
                         </button>
 
                     </form>

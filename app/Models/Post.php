@@ -9,7 +9,7 @@ use Illuminate\Support\Str;
 class Post extends Model
 {
     protected $fillable = [
-        'title', 'slug', 'excerpt', 'content', 'featured_image',
+        'title', 'slug', 'locale', 'translation_group', 'excerpt', 'content', 'featured_image',
         'category_id', 'user_id', 'published', 'published_at',
         'reading_time', 'tags', 'meta',
     ];
@@ -35,6 +35,11 @@ class Post extends Model
     {
         return $query->where('published', true)
                      ->where('published_at', '<=', now());
+    }
+
+    public function scopeLocale(\Illuminate\Database\Eloquent\Builder $query, string $locale = 'es')
+    {
+        return $query->where('locale', $locale);
     }
 
     public function getRouteKeyName(): string
