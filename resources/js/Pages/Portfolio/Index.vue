@@ -245,9 +245,14 @@ function bentoGlowClass(idx) {
 
 .bento-media {
     width: 100%;
-    height: 290px;
+    height: 320px;
+    padding: 16px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     overflow: hidden;
-    background: rgba(13, 14, 18, 0.85);
+    background: radial-gradient(circle at center, rgba(255, 255, 255, 0.025) 0%, #0d1017 100%);
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -255,7 +260,8 @@ function bentoGlowClass(idx) {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    object-position: center;
     transition: transform 0.35s ease;
 }
 
@@ -343,7 +349,8 @@ function bentoGlowClass(idx) {
     }
 
     .bento-media {
-        height: 230px;
+        height: 250px;
+        padding: 14px;
     }
 }
 
@@ -375,7 +382,8 @@ function bentoGlowClass(idx) {
     }
 
     .bento-media {
-        height: 210px;
+        height: 220px;
+        padding: 12px;
     }
 
     .bento-body {

@@ -20,7 +20,7 @@ const props = defineProps({
         
         <article>
             <!-- Meta -->
-            <div style="display: flex; gap: 20px; font-size: 0.85rem; color: rgba(255,255,255,0.5); align-items: center; margin-bottom: 30px;">
+            <div style="display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: 0.85rem; color: rgba(255,255,255,0.5); align-items: center; margin-bottom: 30px;">
                 <span style="color: #4dd8e3; font-weight: 700; text-transform: uppercase;">{{ post.category }}</span>
                 <span>•</span>
                 <span>Por {{ post.author }}</span>
