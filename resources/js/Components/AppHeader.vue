@@ -12,11 +12,12 @@ const scrolled = ref(false);
 const page = usePage();
 
 function handleScroll() {
-    scrolled.value = window.scrollY > 50;
+    scrolled.value = window.scrollY > 20;
 }
 
 onMounted(() => {
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
 });
 
 onUnmounted(() => {
@@ -29,7 +30,7 @@ function isActive(href) {
 </script>
 
 <template>
-    <div :class="['header_mid', 'jmsync-header', { scrolled }]" style="position:relative;">
+    <div :class="['header_mid', 'jmsync-header', { scrolled, 'is-mobile-open': mobileOpen }]" style="position:relative;">
         <div class="header_mid_outer">
             <div class="header_mid_inner jmsync-header-inner">
 
@@ -101,7 +102,7 @@ function isActive(href) {
             <div
                 id="mobile-nav"
                 v-if="mobileOpen"
-                style="background:rgba(13,14,18,0.98);padding:20px 24px;border-top:1px solid rgba(255,255,255,0.08);"
+                class="jmsync-mobile-nav"
             >
                 <nav>
                     <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;">
@@ -132,6 +133,31 @@ function isActive(href) {
 <style scoped>
 .jmsync-header { display: block; position: relative; padding: 0; }
 .jmsync-header .header_mid_outer { width: 100%; }
+.jmsync-header {
+    width: 100%;
+    border-bottom: 1px solid transparent;
+    transition: background-color 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.jmsync-header.scrolled {
+    background-color: #101216;
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.jmsync-header.is-mobile-open {
+    background-color: #101216;
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.jmsync-mobile-nav {
+    background-color: #101216;
+    padding: 20px 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55);
+}
+
 .jmsync-header .jmsync-header-inner {
     display: grid;
     grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
@@ -162,7 +188,32 @@ function isActive(href) {
 .jmsync-header .mid_nav > li > a:hover,
 .jmsync-header .mid_nav > li > a:focus-visible { color: var(--jmsync-accent, #4dd8e3); }
 @media (max-width: 960px) {
-    .jmsync-header .jmsync-header-inner { grid-template-columns: 1fr auto; gap: 12px; height: 64px; }
+    .jmsync-header {
+    width: 100%;
+    border-bottom: 1px solid transparent;
+    transition: background-color 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.jmsync-header.scrolled {
+    background-color: #101216;
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.jmsync-header.is-mobile-open {
+    background-color: #101216;
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.jmsync-mobile-nav {
+    background-color: #101216;
+    padding: 20px 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55);
+}
+
+.jmsync-header .jmsync-header-inner { grid-template-columns: 1fr auto; gap: 12px; height: 64px; }
     .jmsync-header { height: 64px; }
     #mobile-nav { position: absolute; top: 100%; left: 0; right: 0; z-index: 1100; }
 }
