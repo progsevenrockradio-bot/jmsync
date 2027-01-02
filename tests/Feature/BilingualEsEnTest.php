@@ -177,4 +177,44 @@ class BilingualEsEnTest extends TestCase
             return $mail->hasTo('contacto@jmsync.es');
         });
     }
+
+    public function test_services_pages_render_nine_services_across_three_families_in_vue_and_ssr_html(): void
+    {
+        Page::ensureDefaults();
+
+        $es = $this->get('/servicios');
+        $es->assertOk()
+            ->assertSee('Soporte técnico y reparación de equipos', false)
+            ->assertSee('Redes domésticas y domótica', false)
+            ->assertSee('href="#soporte"', false)
+            ->assertSee('href="#web"', false)
+            ->assertSee('href="#integracion"', false)
+            ->assertSee('https://www.linkedin.com/services/page/b689023327869a3609/', false)
+            ->assertInertia(fn ($page) => $page
+                ->component('Services')
+                ->has('serviceGroups', 3)
+                ->has('serviceGroups.0.cards', 4)
+                ->has('serviceGroups.1.cards', 3)
+                ->has('serviceGroups.2.cards', 2)
+                ->where('serviceGroups.0.tone', 'gold')
+                ->where('serviceGroups.1.tone', 'cyan')
+                ->where('serviceGroups.2.tone', 'blue')
+            );
+
+        $en = $this->get('/en/services');
+        $en->assertOk()
+            ->assertSee('Technical support and equipment repair', false)
+            ->assertSee('Home networks and smart home', false)
+            ->assertSee('href="#support"', false)
+            ->assertSee('href="#web"', false)
+            ->assertSee('href="#integration"', false)
+            ->assertSee('href="/en/contact"', false)
+            ->assertInertia(fn ($page) => $page
+                ->component('Services')
+                ->has('serviceGroups', 3)
+                ->has('serviceGroups.0.cards', 4)
+                ->has('serviceGroups.1.cards', 3)
+                ->has('serviceGroups.2.cards', 2)
+            );
+    }
 }

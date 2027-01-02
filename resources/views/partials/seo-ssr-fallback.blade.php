@@ -63,6 +63,28 @@
             </section>
         @endif
 
+        @if($component === 'Services' && !empty($props['serviceGroups']))
+            <nav aria-label="{{ $isEn ? 'Service categories' : 'Categorías de servicios' }}">
+                @foreach($props['serviceGroups'] as $group)
+                    <a href="#{{ $group['id'] }}">{{ $group['num'] }} {{ $group['chip_label'] }}</a>
+                @endforeach
+            </nav>
+            @foreach($props['serviceGroups'] as $group)
+                <section id="{{ $group['id'] }}">
+                    <h2>{{ $group['heading'] }}</h2>
+                    <p>{{ $group['sub'] }}</p>
+                    @foreach($group['cards'] ?? [] as $card)
+                        <article id="{{ $card['id'] }}">
+                            <h3>{{ $card['title'] }}</h3>
+                            <p>{{ $card['desc'] }}</p>
+                            <a href="{{ $card['cta_href'] }}">{{ $card['cta_label'] }}</a>
+                            <a href="{{ $card['linkedin_href'] }}" target="_blank" rel="noopener noreferrer">{{ $card['linkedin_label'] }}</a>
+                        </article>
+                    @endforeach
+                </section>
+            @endforeach
+        @endif
+
         @if($component === 'Blog/Show' && !empty($props['post']['content']))
             <article>{!! $props['post']['content'] !!}</article>
         @elseif($component === 'Portfolio/Show' && !empty($props['project']['description']))

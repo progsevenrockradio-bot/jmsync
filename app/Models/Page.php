@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\ServiceCatalog;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
@@ -124,16 +125,13 @@ class Page extends Model
                 'locale'            => 'es',
                 'translation_group' => 'services',
                 'title'             => 'Servicios',
-                'hero_title'        => 'Servicios tecnológicos para empresas y profesionales',
-                'hero_subtitle'     => 'Soporte técnico, mantenimiento de equipos, redes, copias de seguridad, desarrollo web y automatización.',
-                'meta_title'        => 'Servicios informáticos, redes y automatización | JMSync',
-                'meta_description'  => 'Soporte técnico, mantenimiento de equipos, redes, copias de seguridad, desarrollo web y automatización para pymes y profesionales.',
+                'hero_title'        => 'Servicios para empresas, profesionales y hogares',
+                'hero_subtitle'     => 'Soporte informático, desarrollo web e integración de sistemas. Soluciones prácticas adaptadas a tus necesidades, en Elche, Alicante y en remoto según el proyecto.',
+                'meta_title'        => 'Servicios informáticos, desarrollo web y automatización | JMSync',
+                'meta_description'  => 'Soporte técnico, redes, copias de seguridad, desarrollo web, comercio electrónico, automatización y domótica para empresas, profesionales y hogares.',
                 'is_indexable'      => true,
                 'status'            => 'published',
-                'content_blocks'    => [
-                    'cta_label' => 'Cuéntame qué necesitas',
-                    'cta_note'  => 'Presupuesto personalizado según alcance.',
-                ],
+                'content_blocks'    => ServiceCatalog::defaultBlocks('es'),
             ],
             [
                 'slug'              => 'portfolio',
@@ -254,16 +252,13 @@ class Page extends Model
                 'locale'            => 'en',
                 'translation_group' => 'services',
                 'title'             => 'Services',
-                'hero_title'        => 'Technology services for businesses and professionals',
-                'hero_subtitle'     => 'Technical support, equipment maintenance, networks, backups, web development and automation for SMEs and professionals.',
-                'meta_title'        => 'IT Support, Networks and Automation Services | JMSync',
-                'meta_description'  => 'Technical support, equipment maintenance, networks, backups, web development and automation for SMEs and professionals.',
+                'hero_title'        => 'Services for businesses, professionals and homes',
+                'hero_subtitle'     => 'IT support, web development and systems integration. Practical solutions tailored to your needs in Elche, Alicante and remotely depending on the project.',
+                'meta_title'        => 'IT Support, Web Development and Automation Services | JMSync',
+                'meta_description'  => 'Technical support, networks, backups, web development, e-commerce, automation and smart home services for businesses, professionals and homes.',
                 'is_indexable'      => true,
                 'status'            => 'published',
-                'content_blocks'    => [
-                    'cta_label' => 'Tell me what you need',
-                    'cta_note'  => 'Tailored quote based on scope.',
-                ],
+                'content_blocks'    => ServiceCatalog::defaultBlocks('en'),
             ],
             [
                 'slug'              => 'portfolio-en',
@@ -349,9 +344,16 @@ class Page extends Model
                 'meta_description' => ['Agencia creativa y desarrollo web a medida en Elche/Alicante. Diseño UX/UI, desarrollo Laravel y Vue, y estrategia digital para empresas.'],
             ],
             'servicios' => [
-                'hero_title'       => ['Nuestros Servicios'],
-                'meta_title'       => ['Servicios de Diseño y Desarrollo Web — JMSync'],
-                'meta_description' => ['Descubre nuestros servicios de estrategia digital, diseño UX/UI y desarrollo web a medida con Laravel, Inertia y Vue.'],
+                'hero_title'       => ['Nuestros Servicios', 'Servicios tecnológicos para empresas y profesionales'],
+                'hero_subtitle'    => ['Soporte técnico, mantenimiento de equipos, redes, copias de seguridad, desarrollo web y automatización.'],
+                'meta_title'       => ['Servicios de Diseño y Desarrollo Web — JMSync', 'Servicios informáticos, redes y automatización | JMSync'],
+                'meta_description' => ['Descubre nuestros servicios de estrategia digital, diseño UX/UI y desarrollo web a medida con Laravel, Inertia y Vue.', 'Soporte técnico, mantenimiento de equipos, redes, copias de seguridad, desarrollo web y automatización para pymes y profesionales.'],
+            ],
+            'services' => [
+                'hero_title'       => ['Technology services for businesses and professionals'],
+                'hero_subtitle'    => ['Technical support, equipment maintenance, networks, backups, web development and automation for SMEs and professionals.'],
+                'meta_title'       => ['IT Support, Networks and Automation Services | JMSync'],
+                'meta_description' => ['Technical support, equipment maintenance, networks, backups, web development and automation for SMEs and professionals.'],
             ],
             'portfolio' => [
                 'title'            => ['Portfolio'],
