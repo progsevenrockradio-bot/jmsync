@@ -22,7 +22,7 @@ function subscribe() {
         <div class="footer_inner">
 
             <!-- Footer Grid -->
-            <div class="footer_grid">
+            <div :class="['footer_grid', { 'footer_grid--no-newsletter': site?.footer?.show_newsletter !== true }]">
 
                 <!-- Col 1: Logo + Tagline -->
                 <div class="footer_col">

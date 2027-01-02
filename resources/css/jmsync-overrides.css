@@ -258,6 +258,10 @@ a:hover {
     margin-bottom: 48px;
 }
 
+.footer_grid--no-newsletter {
+    grid-template-columns: 1.6fr 1fr 1.2fr;
+}
+
 .footer_logo {
     font-size: 1.5rem;
     font-weight: 900;
