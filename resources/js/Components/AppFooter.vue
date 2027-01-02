@@ -26,12 +26,15 @@ function subscribe() {
 
                 <!-- Col 1: Logo + Tagline -->
                 <div class="footer_col">
-                    <a href="/" class="footer_logo">
+                    <a href="/" class="footer_logo" :aria-label="site?.name || 'JMSync'">
                         <template v-if="site?.logo_footer">
                             <img :src="site.logo_footer" :alt="site?.name" style="height:36px;width:auto;" />
                         </template>
                         <template v-else>
-                            {{ site?.name || 'JMSync' }}
+                            <span v-if="!site?.name || site.name.toLowerCase() === 'jmsync'" class="jmsync-wordmark"><span aria-hidden="true">JM</span><span class="jmsync-wordmark-outline" aria-hidden="true">SYNC</span></span>
+                            <span v-else class="jmsync-wordmark">
+                                {{ site?.name || 'JMSync' }}
+                            </span>
                         </template>
                     </a>
                     <p class="footer_tagline">
@@ -103,3 +106,28 @@ function subscribe() {
         </div>
     </div>
 </template>
+
+<style scoped>
+.jmsync-wordmark {
+    display: inline-flex;
+    align-items: baseline;
+    color: var(--jmsync-white, #ffffff);
+    font-family: var(--jmsync-font-main, 'Outfit', sans-serif);
+    font-size: clamp(1.35rem, 2vw, 1.7rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+}
+
+.jmsync-wordmark-outline {
+    color: var(--jmsync-accent, #4dd8e3);
+}
+
+@supports (-webkit-text-stroke: 1px #4dd8e3) {
+    .jmsync-wordmark-outline {
+        color: transparent;
+        -webkit-text-stroke: 1px var(--jmsync-accent, #4dd8e3);
+    }
+}
+</style>
