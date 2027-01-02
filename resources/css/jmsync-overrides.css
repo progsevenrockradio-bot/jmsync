@@ -170,15 +170,21 @@ a:hover {
     top: 0;
     left: 0;
     right: 0;
-    z-index: 1000;
-    background: transparent;
-    transition: background 0.3s ease, box-shadow 0.3s ease;
+    width: 100%;
+    z-index: 2000;
+    isolation: isolate;
+    background-color: transparent;
+    transition: background-color 200ms ease, box-shadow 200ms ease;
 }
 
 #header.scrolled {
-    background: rgba(13, 14, 18, 0.95);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 1px 0 var(--jmsync-border);
+    background-color: #101216;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+#main-content {
+    position: relative;
+    z-index: 1;
 }
 
 .header_mid {
